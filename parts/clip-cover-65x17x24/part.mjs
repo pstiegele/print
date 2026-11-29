@@ -7,6 +7,7 @@ import Module from 'manifold-3d';
 const wasm = await Module();
 wasm.setup();
 const { Manifold, CrossSection } = wasm;
+import { stampPolys } from '../../logo/logo.mjs';
 
 export const P = {
   L: 65.0,           // overall front-wall length (6.5 cm)
@@ -40,6 +41,16 @@ export const P = {
   clipTopTip: 15.6,  // sloped top height at the hook tip
 
   // 38 raised dots on the arched back: 11 columns following the arch curve
+  mark: {
+    on: true,
+    cx: 32.5,          // centred on the front wall
+    faceZ: 6.5,        // centre of the front wall inner face (z 3..10)
+    depth: 0.55,       // groove depth
+    faceY: 2.0,        // the front wall inner face plane
+    pad: 0.6,
+    stroke: 0.6,
+  },
+
   dotColPitch: 5.65, // 11 columns at 32.5 + i * 5.65 (i = -5..5)
   dotRowPitch: 4.90, // vertical spacing within each column
   dotTopByAbsI: [19.45, 19.15, 18.35, 17.05, 15.45, 13.65], // top dot height for |i| = 0..5
@@ -108,13 +119,13 @@ export function prismXZ(points, y0, y1) {
   return prismXZMulti([points], y0, y1);
 }
 
-export function prismXZMulti(polys, y0, y1) {
+export function prismXZMulti(polys, y0, y1, fillRule) {
   const local = polys.map((p) => {
     const q = p.map(([x, z]) => [x, -z]);
     if (signedArea(q) < 0) q.reverse();
     return q;
   });
-  const cs = CrossSection.ofPolygons(local);
+  const cs = CrossSection.ofPolygons(local, fillRule);
   return Manifold.extrude(cs, y1 - y0, 0).rotate([-90, 0, 0]).translate([0, y0, 0]);
 }
 
@@ -154,6 +165,15 @@ export function buildBody() {
       Manifold.cylinder(80, cr, cr, 24, true).rotate([0, 90, 0]).translate([P.L / 2, cr, czr]),
     ),
   );
+
+  // Deboss the "pstiegele" stamp into the front wall's inner face
+  if (P.mark.on) {
+    const m = P.mark;
+    const { outer, inner, glyphs } = stampPolys(m.cx, m.faceZ, m);
+    const stamp = prismXZMulti([outer, inner, ...glyphs],
+      m.faceY - m.depth - 0.05, m.faceY + 0.05, 'EvenOdd');
+    body = body.subtract(stamp);
+  }
 
   // Round the bottom-outer edges, front and back
   const br = P.bottomRound;

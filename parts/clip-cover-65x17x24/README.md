@@ -2,13 +2,14 @@
 
 Replacement for a red plastic clip cover whose retaining clip broke off on one
 end. This part has the identical clip on **both** ends; everything else follows
-the original, rebuilt from photographs.
+the original, rebuilt from photographs. The **“pstiegele” stamp** is debossed
+into the inside of the front wall.
 
-- STL: `cover_65x17x24_both_clips_v5.stl` — print it floor-down, cavity opening up
+- STL: `cover_65x17x24_both_clips_v6.stl` — print it floor-down, cavity opening up
 - Source: `part.mjs` (parametric, [manifold-3d](https://github.com/elalish/manifold);
-  all dimensions in the `P` object at the top)
-- The STL was checked by an independent ray-cast validation (open ends, wall
-  thicknesses, rib layout, clip geometry, dot pattern) — 21 checks, 0 failures.
+  all dimensions in the `P` object; the stamp comes from [`logo/`](../../logo/README.md))
+- `validate.mjs` checks the exported STL by ray-cast, independently of the
+  builder — 25 checks, 0 failures (open ends, walls, ribs, clips, dots, stamp).
 
 ## Measured geometry (mm)
 
@@ -26,19 +27,21 @@ the original, rebuilt from photographs.
 | Clip poles | 3.0 × 3.5 at y 9.8–13.3, 0.7 mm air gap to the back plate |
 | Hooks | 3.5 mm reach, flat underside at 14.8, top 17.6 |
 | Grip dots on the back plate | 38, 11 columns (3,3,3,4,4,4,4,4,3,3,3), Ø 1.9 × 0.6 |
+| Maker's mark | “pstiegele” stamp, 24 × 6.5 mm, 0.55 mm deep, front wall inside |
 
-Overall 72.0 × 17.6 × 24.0 mm, ~8.5 cm³, 5 448 triangles.
+Overall 72.0 × 17.6 × 24.0 mm, ~8.5 cm³, 6 582 triangles.
 
 ## Print settings
 
 0.4 mm nozzle, 0.20 mm layers, 3 walls, 4–5 top/bottom layers, 15 % infill.
 Tree supports under the two hook lips only. PETG recommended — the original
-broke at the clip root, and PLA is brittle exactly there.
+broke at the clip root, and PLA is brittle exactly there. The stamp is on a
+vertical face, so it prints without any support; at 0.2 mm layers the letters
+(≈ 2 mm x-height) come out crisp.
 
 ## Rebuilding
 
 ```bash
 npm install manifold-3d
-node -e "import('./part.mjs').then(m => console.log(m.buildPart().status()))"
-# see part.mjs: stlBuffer() writes a binary STL
+node validate.mjs        # checks the exported STL
 ```

@@ -5,6 +5,8 @@ A small collection of 3D-printable replacement parts, each with an interactive
 
 - **Parts** live in [`parts/`](parts/) — one folder per part, with the STL,
   a static preview, notes and (where it exists) the parametric source.
+- **Logo** lives in [`logo/`](logo/) — the “pstiegele” maker's mark, debossed
+  into each part (see [logo/README.md](logo/README.md) to apply it to new parts).
 - **Viewer** lives in [`viewer/`](viewer/) — an independent tool. It lists every
   part from [`parts/index.json`](parts/index.json), loads the selected STL in the
   browser and shows dimensions, print settings and an optional “as found” state.
@@ -56,12 +58,16 @@ viewer with all parts automatically.
 ## Layout
 
 ```
+logo/
+  logo.mjs                        the maker's mark (data + layout helpers)
+  genlogo.mjs                     regenerates the letterform data
 parts/
   index.json                      part catalogue (the viewer reads this)
   clip-cover-65x17x24/
-    cover_65x17x24_both_clips_v5.stl
+    cover_65x17x24_both_clips_v6.stl
     preview.jpg                    static fallback / card image
     part.mjs                       parametric model (manifold-3d)
+    validate.mjs                   independent ray-cast validation (25 checks)
     README.md
 viewer/
   index.html                       the tool itself
