@@ -20,6 +20,7 @@ to zoom. Buttons:
 
 - **Fixed / As found** — some parts have a state toggle (this part: both clips vs
   the original with one clip broken off)
+- **Show mark** — jump the camera to the maker’s stamp (where a part defines one)
 - **Dimensions** — overlay the key measurements
 - **Mesh** — show the triangle structure
 - **Turntable** — pause/resume the auto-rotation
@@ -64,7 +65,7 @@ logo/
 parts/
   index.json                      part catalogue (the viewer reads this)
   clip-cover-65x17x24/
-    cover_65x17x24_both_clips_v6.stl
+    cover_65x17x24_both_clips_v7.stl
     preview.jpg                    static fallback / card image
     part.mjs                       parametric model (manifold-3d)
     validate.mjs                   independent ray-cast validation (25 checks)

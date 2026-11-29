@@ -47,8 +47,9 @@ export const P = {
     faceZ: 6.5,        // centre of the front wall inner face (z 3..10)
     depth: 0.55,       // groove depth
     faceY: 2.0,        // the front wall inner face plane
-    pad: 0.6,
-    stroke: 0.6,
+    pad: 0.55,
+    stroke: 0.55,
+    rx: 0.8,
   },
 
   dotColPitch: 5.65, // 11 columns at 32.5 + i * 5.65 (i = -5..5)

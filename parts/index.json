@@ -4,7 +4,7 @@
       "id": "clip-cover-65x17x24",
       "name": "Clip cover 65 × 17 × 24 mm",
       "default": true,
-      "file": "clip-cover-65x17x24/cover_65x17x24_both_clips_v6.stl",
+      "file": "clip-cover-65x17x24/cover_65x17x24_both_clips_v7.stl",
       "preview": "clip-cover-65x17x24/preview.jpg",
       "size": [
         72.0,
@@ -16,7 +16,7 @@
         17.0,
         24.0
       ],
-      "description": "Replacement clip cover with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles, 5 ribs, 38 grip dots; carries the “pstiegele” stamp inside the front wall.",
+      "description": "Replacement clip cover with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles, 5 ribs, 38 grip dots; carries the “ps.” stamp inside the front wall.",
       "asFound": {
         "cut": {
           "xMin": 61.5,
@@ -238,7 +238,7 @@
       "info": [
         [
           "File",
-          "cover_65x17x24_both_clips_v6.stl"
+          "cover_65x17x24_both_clips_v7.stl"
         ],
         [
           "Volume",
@@ -266,10 +266,24 @@
         ],
         [
           "Mark",
-          "“pstiegele” stamp inside"
+          "“ps.” stamp inside (Nougat)"
         ]
       ],
-      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. PETG keeps the snap clips tough; keep the 0.7 mm gap beside each pole empty."
+      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. PETG keeps the snap clips tough; keep the 0.7 mm gap beside each pole empty.",
+      "focus": {
+        "label": "Show mark",
+        "eye": [
+          0,
+          46.5,
+          -4
+        ],
+        "target": [
+          0,
+          6.5,
+          6.5
+        ],
+        "fov": 32
+      }
     }
   ]
 }

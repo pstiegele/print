@@ -51,6 +51,7 @@ const ui = {
   dims: document.getElementById('bDims'),
   reset: document.getElementById('bReset'),
   download: document.getElementById('bDownload'),
+  mark: document.getElementById('bMark'),
   kv: document.getElementById('panelKv'),
   tip: document.getElementById('panelTip'),
   hint: document.getElementById('hint'),
@@ -92,10 +93,27 @@ let parts = [];    // index.json contents
   ui.spin.onclick = () => { state.spin = !state.spin; applyState(); };
   ui.wire.onclick = () => { state.wire = !state.wire; applyState(); };
   ui.dims.onclick = () => { state.dims = !state.dims; applyState(); };
-  ui.reset.onclick = () => app && app.resetView();
+  ui.reset.onclick = () => {
+    if (!app) return;
+    app.camera.fov = 32;
+    app.camera.updateProjectionMatrix();
+    app.resetView();
+  };
   ui.fixed.onclick = () => { state.fixed = true; applyState(); };
   ui.broken.onclick = () => { state.fixed = false; applyState(); };
   ui.download.onclick = downloadCurrent;
+  ui.mark.onclick = () => {
+    const f = state.part && state.part.focus;
+    if (!f || !app) return;
+    app.camera.fov = f.fov || app.camera.fov;
+    app.camera.updateProjectionMatrix();
+    app.camera.position.set(...f.eye);
+    app.controls.target.set(...f.target);
+    app.controls.minDistance = 5;
+    app.controls.update();
+    state.spin = false;
+    applyState();
+  };
 
   if (!renderer) {
     canvas.style.display = 'none';
@@ -190,6 +208,8 @@ function applyState() {
 
   ui.fixed.parentElement.style.display = hasFound ? '' : 'none';
   ui.dims.style.display = hasDims ? '' : 'none';
+  const hasFocus = !!(part && part.focus);
+  ui.mark.style.display = hasFocus ? '' : 'none';
   ui.badge.style.display = hasFound ? '' : 'none';
   ui.chip.style.display = hasFound ? '' : 'none';
 
@@ -421,6 +441,7 @@ function buildApp() {
   const hotDir = new THREE.Vector3(0.42, 0.52, 0.74).normalize();
 
   function resetView() {
+    controls.minDistance = radius * 1.45;
     const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
     const aspect = w / h;
     const vfov = THREE.MathUtils.degToRad(camera.fov);
@@ -476,5 +497,5 @@ function buildApp() {
   resize();
   frame();
 
-  return { setPart, resetView, applyState };
+  return { setPart, resetView, applyState, camera, controls };
 }

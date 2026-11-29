@@ -2,7 +2,7 @@
 // dimensions measured on the photos. Does not import the builder.
 import fs from 'node:fs';
 
-const file = process.argv[2] || '/home/openchamber/workspaces/3d_printer/cover_65x17x24_both_clips_v6.stl';
+const file = process.argv[2] || '/home/openchamber/workspaces/3d_printer/cover_65x17x24_both_clips_v7.stl';
 const buf = fs.readFileSync(file);
 const n = buf.readUInt32LE(80);
 const tris = [];
@@ -248,7 +248,7 @@ check('dot pattern mirror-symmetric about x = 32.5', unpaired.length === 0,
     if (g && !inGroove) segs++;
     inGroove = g;
   }
-  check('stamp: letters + frame bars are separate (centreline segments)', segs >= 10 && segs <= 18,
+  check('stamp: glyphs + frame bars are separate (centreline segments)', segs >= 5 && segs <= 14,
     segs + ' segments');
 }
 

@@ -13,16 +13,18 @@ import fs from 'node:fs';
 import sharp from 'sharp';
 
 const FONT_SIZE = 520;         // px
-const MM_PER_EM = 4.0;         // target: font-size 4.0 mm
-const S = MM_PER_EM / FONT_SIZE; // mm per px
-const RDP_TOL_PX = 10;          // ~0.077 mm
+const FONT_FAMILY = process.env.LOGO_FONT || 'DejaVu Sans Mono';
+const FONT_TEXT = process.env.LOGO_TEXT || 'pstiegele';
+const TARGET_SPAN = parseFloat(process.env.LOGO_SPAN || '0'); // mm: ascender-to-descender fit
+const MM_PER_EM = parseFloat(process.env.LOGO_EM || '4.0');   // used when TARGET_SPAN = 0
+const RDP_TOL_PX = 10;          // ~0.077 mm at FONT_SIZE 520
 const W = 3600, H = 1300, BASELINE = 900;
 
 const svg = Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">` +
   `<rect width="100%" height="100%" fill="black"/>` +
   `<text x="${W / 2}" y="${BASELINE}" text-anchor="middle" ` +
-  `font-family="DejaVu Sans Mono" font-weight="bold" font-size="${FONT_SIZE}" fill="white">pstiegele</text></svg>`);
+  `font-family="${FONT_FAMILY}" font-weight="bold" font-size="${FONT_SIZE}" fill="white">${FONT_TEXT}</text></svg>`);
 
 const { data, info } = await sharp(svg).raw().toBuffer({ resolveWithObject: true });
 const G = new Uint8Array(info.width * info.height);
@@ -39,6 +41,8 @@ for (let y = 0; y < info.height; y++) {
   }
 }
 console.log('bbox px:', minX, minY, maxX, maxY, `(${maxX - minX + 1} x ${maxY - minY + 1})`);
+let S = MM_PER_EM / FONT_SIZE;
+if (TARGET_SPAN > 0) { S = TARGET_SPAN / (maxY - minY + 1); console.log('auto-fit: mm/px =', S.toFixed(6)); }
 
 // ------------------------------------------------------------ marching squares
 const segsByStart = new Map();
@@ -187,8 +191,9 @@ for (let r = 0; r < rows; r++) {
 console.log(art);
 
 fs.writeFileSync(new URL('./logo-polys.json', import.meta.url), JSON.stringify({
-  text: 'pstiegele',
-  font: 'DejaVu Sans Mono Bold',
+  fontFile: process.env.LOGO_FONT_FILE || '',
+  text: FONT_TEXT,
+  font: process.env.LOGO_FONT || 'DejaVu Sans Mono Bold',
   mmPerEm: MM_PER_EM,
   bbox: { xL, xR, zBot, zTop },
   polys,
