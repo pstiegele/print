@@ -7,7 +7,7 @@ import Module from 'manifold-3d';
 const wasm = await Module();
 wasm.setup();
 const { Manifold, CrossSection } = wasm;
-import { stampPolys } from '../../logo/logo.mjs';
+import { stampPolysFloor } from '../../logo/logo.mjs';
 
 export const P = {
   L: 65.0,           // overall front-wall length (6.5 cm)
@@ -43,13 +43,10 @@ export const P = {
   // 38 raised dots on the arched back: 11 columns following the arch curve
   mark: {
     on: true,
-    cx: 32.5,          // centred on the front wall
-    faceZ: 6.5,        // centre of the front wall inner face (z 3..10)
-    depth: 0.55,       // groove depth
-    faceY: 2.0,        // the front wall inner face plane
-    pad: 0.55,
-    stroke: 0.55,
-    rx: 0.8,
+    cx: 38.0,          // centred in the floor gap between ribs 3 and 4
+    cy: 6.75,          // centred in the clear floor band y 2..11.5
+    floorZ: 3.0,       // the cavity floor face
+    depth: 0.6,        // groove depth = 3 layers at 0.20 mm exactly
   },
 
   dotColPitch: 5.65, // 11 columns at 32.5 + i * 5.65 (i = -5..5)
@@ -115,6 +112,17 @@ function signedArea(pts) {
   return a / 2;
 }
 
+/** Extrude polygons drawn in the XY plane from z0 to z1 along +Z. */
+export function prismXY(polys, z0, z1, fillRule) {
+  const local = polys.map((p) => {
+    const q = p.map(([x, y]) => [x, y]);
+    if (signedArea(q) < 0) q.reverse();
+    return q;
+  });
+  const cs = CrossSection.ofPolygons(local, fillRule);
+  return Manifold.extrude(cs, z1 - z0, 0).translate([0, 0, z0]);
+}
+
 /** Extrude polygons drawn in the XZ plane from y0 to y1 along +Y. */
 export function prismXZ(points, y0, y1) {
   return prismXZMulti([points], y0, y1);
@@ -167,12 +175,11 @@ export function buildBody() {
     ),
   );
 
-  // Deboss the "pstiegele" stamp into the front wall's inner face
+  // Deboss the "ps." mark into the cavity floor (between two rib feet)
   if (P.mark.on) {
     const m = P.mark;
-    const { outer, inner, glyphs } = stampPolys(m.cx, m.faceZ, m);
-    const stamp = prismXZMulti([outer, inner, ...glyphs],
-      m.faceY - m.depth - 0.05, m.faceY + 0.05, 'EvenOdd');
+    const { glyphs } = stampPolysFloor(m.cx, m.cy);
+    const stamp = prismXY(glyphs, m.floorZ - m.depth, m.floorZ + 0.05, 'EvenOdd');
     body = body.subtract(stamp);
   }
 

@@ -2,7 +2,7 @@
 // dimensions measured on the photos. Does not import the builder.
 import fs from 'node:fs';
 
-const file = process.argv[2] || '/home/openchamber/workspaces/3d_printer/cover_65x17x24_both_clips_v7.stl';
+const file = process.argv[2] || '/home/openchamber/workspaces/3d_printer/cover_65x17x24_both_clips_v8.stl';
 const buf = fs.readFileSync(file);
 const n = buf.readUInt32LE(80);
 const tris = [];
@@ -210,46 +210,46 @@ const unpaired = solid.filter((c) => Math.abs(c.x - 32.5) > 0.4 &&
 check('dot pattern mirror-symmetric about x = 32.5', unpaired.length === 0,
   unpaired.length ? unpaired.length + ' unpaired' : 'all 38 paired');
 
-// ---------------------------------------------------------------- logo stamp
-// Scan the front wall's inner face (y = 2.0 plane) over the stamp region with
-// horizontal -y rays starting inside the cavity (in front of the ribs).
-// Every ray must hit either the face (y ~ 2.0) or the groove bottom (y ~ 1.45)
-// — nothing proud, no breakthrough.
+// ---------------------------------------------------------------- floor mark
+// "ps." debossed into the cavity floor, in the gap between rib 3 and rib 4.
+// Vertical rays from above must hit either the floor face (z = 3.0) or the
+// groove bottom (z = 2.40) — nothing else, nothing deeper, no breakthrough.
 {
-  const FACE = 2.0, DEPTH = 0.55;
-  let faceHits = 0, grooveHits = 0, misses = 0, proud = 0, tooDeep = 0;
-  let zMin = 1e9, zMax = -1e9;
-  for (let z = 3.05; z <= 9.95; z += 0.09) {
-    for (let x = 32.5 - 14; x <= 32.5 + 14; x += 0.09) {
-      const h = rayHits([x, 10, z], [0, -1, 0], 10);
+  const FLOOR = 3.0, DEPTH = 0.6;
+  let faceHits = 0, grooveHits = 0, misses = 0, deeper = 0;
+  let xMin = 1e9, xMax = -1e9, yMin = 1e9, yMax = -1e9;
+  for (let y = 4.5; y <= 9.0; y += 0.08) {
+    for (let x = 33.8; x <= 42.2; x += 0.08) {
+      const h = rayHits([x, y, 20], [0, 0, -1], 20);
       if (!h.length) { misses++; continue; }
-      const y = 10 - h[0];
-      if (y > FACE + 0.02) proud++;
-      else if (y > FACE - 0.06) faceHits++;
-      else if (Math.abs(y - (FACE - DEPTH)) <= 0.08) {
+      const z = 20 - h[0];
+      if (z > FLOOR + 0.02) deeper++;          // something above the floor face
+      else if (z > FLOOR - 0.06) faceHits++;
+      else if (Math.abs(z - (FLOOR - DEPTH)) <= 0.08) {
         grooveHits++;
-        if (z < zMin) zMin = z; if (z > zMax) zMax = z;
-      } else tooDeep++;
+        if (x < xMin) xMin = x; if (x > xMax) xMax = x;
+        if (y < yMin) yMin = y; if (y > yMax) yMax = y;
+      } else deeper++;
     }
   }
-  const total = faceHits + grooveHits + misses + proud + tooDeep;
-  check('stamp: nothing proud of the wall face, wall intact', proud === 0 && misses === 0 && tooDeep === 0,
+  const total = faceHits + grooveHits + misses + deeper;
+  check('mark: floor face clean above, no breakthrough below', deeper === 0 && misses === 0,
     `${faceHits} face / ${grooveHits} groove rays`);
-  check('stamp: grooves are 0.55 mm deep', grooveHits > total * 0.12,
-    `${(100 * grooveHits / total).toFixed(0)}% of the stamp region is grooved`);
-  check('stamp stays clear of the wall edges (z 3.2..9.8)', zMin > 3.15 && zMax < 9.85,
-    `z ${zMin.toFixed(2)}..${zMax.toFixed(2)}`);
-  // letters: separate groove segments along the stamp centreline
+  check('mark: grooves exactly 0.6 mm deep (3 layers at 0.2 mm)', grooveHits > total * 0.08,
+    `${(100 * grooveHits / total).toFixed(0)}% of the patch is grooved`);
+  check('mark stays clear of the rib feet (>= 0.25 mm each side)',
+    xMin > 34.0 && xMax < 42.0 && yMin > 4.5 && yMax < 9.0,
+    `x ${xMin.toFixed(2)}..${xMax.toFixed(2)} (rib feet at 33.7/42.3), y ${yMin.toFixed(2)}..${yMax.toFixed(2)}`);
+  // glyphs: separate groove segments along the mark's centreline
   let segs = 0, inGroove = false;
-  for (let x = 32.5 - 14; x <= 32.5 + 14; x += 0.04) {
-    const h = rayHits([x, 10, 6.5], [0, -1, 0], 10);
-    const y = h.length ? 10 - h[0] : 99;
-    const g = Math.abs(y - (FACE - DEPTH)) <= 0.08;
+  for (let x = 33.8; x <= 42.2; x += 0.04) {
+    const h = rayHits([x, 6.75, 20], [0, 0, -1], 20);
+    const z = h.length ? 20 - h[0] : 99;
+    const g = h.length && Math.abs(z - (FLOOR - DEPTH)) <= 0.08;
     if (g && !inGroove) segs++;
     inGroove = g;
   }
-  check('stamp: glyphs + frame bars are separate (centreline segments)', segs >= 5 && segs <= 14,
-    segs + ' segments');
+  check('mark: p / s / period are separate strokes', segs >= 3 && segs <= 8, segs + ' segments');
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);

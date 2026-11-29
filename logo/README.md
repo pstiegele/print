@@ -1,6 +1,8 @@
 # logo — the "ps." maker's mark
 
-The personal stamp, cut as 0.55 mm deep grooves into a part's inner face.
+The personal mark, cut as recessed grooves into a part. Prefer a horizontal
+up-facing face (a floor): grooves there print with zero overhangs — see
+`parts/<part>/printability.mjs` for the layer-by-layer proof.
 
 **Typeface:** Nougat ExtraBlack by Dieter Steffmann
 ([dafont.com/nougat.font](https://www.dafont.com/nougat.font), licence "100% Free"),
@@ -18,14 +20,23 @@ traced to polygons — no font is needed to use the mark.
 
 ## Applying the mark to a part
 
-```js
-import { stampPolys } from '../../logo/logo.mjs';
+**Floor (preferred, what this part uses):**
 
-const { outer, inner, glyphs } = stampPolys(cx, faceZ, { pad: 0.55, stroke: 0.55, rx: 0.8 });
-const stamp = prismXZMulti([outer, inner, ...glyphs],
-  faceY - depth, faceY + 0.05, 'EvenOdd');   // faceY = the wall's inner plane
-part = part.subtract(stamp);
+```js
+import { stampPolysFloor } from '../../logo/logo.mjs';
+
+const { glyphs } = stampPolysFloor(cx, cy);
+const stamp = prismXY(glyphs, floorZ - 0.6, floorZ + 0.05, 'EvenOdd');
+part = part.subtract(stamp);   // 0.6 mm = 3 layers at 0.2 mm exactly
 ```
+
+Reads with +x right and +y up when looking down from above. The traced data
+is stored mirrored (wall convention); `stampPolysFloor` un-mirrors it.
+
+**Wall (alternative):** `stampPolys(cx, faceZ, {pad, stroke, rx})` lays the
+glyphs out in the XZ plane with a rounded frame, mirrored for a +y-facing
+wall. Grooves in a vertical wall leave tiny unsupported ceilings at every
+horizontal letter edge — printable, but the floor variant is strictly cleaner.
 
 `stampPolys(cx, faceZ)` centres the mark on `(cx, faceZ)` in the CAD frame
 (Z-up). The frame ring is the even-odd difference of two rounded rects; the
@@ -44,8 +55,9 @@ that case (`p.map(([x, z]) => [-x, z])`).
 
 ## Print notes
 
-- Groove depth 0.55 mm — two to three layers at 0.20 mm: deep enough to read,
-  shallow enough to keep the wall strong (a 2 mm wall keeps 1.45 mm under it).
-- On a **vertical** face nothing overhangs: any letter angle prints cleanly.
+- Groove depth 0.6 mm = exactly 3 layers at 0.20 mm: crisp, quantised onto
+  layer lines; a 3 mm floor keeps 2.4 mm under it.
+- On an **up-facing horizontal** face (floor) the mark is a pure recess: the
+  layer simulation shows zero unsupported cells from it.
 - The ExtraBlack strokes are about 1 mm wide and the p's counter is 0.9 mm —
   comfortable for a 0.4 mm nozzle (two extrusion lines per stroke).
