@@ -1,0 +1,50 @@
+{
+  "parts": [
+    {
+      "id": "clip-cover-65x17x24",
+      "name": "Clip cover 65 × 17 × 24 mm",
+      "default": true,
+      "file": "clip-cover-65x17x24/cover_65x17x24_both_clips_v5.stl",
+      "preview": "clip-cover-65x17x24/preview.jpg",
+      "size": [72.0, 17.6, 24.0],
+      "frame": [65.0, 17.0, 24.0],
+      "description": "Replacement clip cover with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles, 5 ribs, 38 grip dots; rebuilt from photos.",
+      "asFound": {
+        "cut": { "xMin": 61.5, "yMin": 9.0, "yMax": 13.65, "zMin": 3.6 },
+        "badge": ["fixed", "as found"],
+        "chip": ["2 clips", "1 clip"]
+      },
+      "dims": [
+        {
+          "label": "65 mm", "a": [0, 0, -9], "b": [65, 0, -9], "tick": 3.0, "off": [0, 0, 4.6],
+          "ext": [[[0, 0, 0], [0, 0, -9]], [[65, 0, 0], [65, 0, -9]]]
+        },
+        {
+          "label": "17 mm", "a": [-9, 0, 0], "b": [-9, 17, 0], "tick": 3.0, "off": [0, 0, 4.6],
+          "ext": [[[0, 0, 0], [-9, 0, 0]], [[0, 17, 0], [-9, 17, 0]]]
+        },
+        {
+          "label": "24 mm", "a": [-9, 0, 0], "b": [-9, 0, 24], "tick": 3.0, "off": [-5.4, 0, 0],
+          "ext": [[[0, 0, 0], [-9, 0, 0]], [[0, 0, 24], [-9, 0, 24]]]
+        },
+        {
+          "label": "cavity 12 mm", "a": [41, 2, 12.6], "b": [41, 14, 12.6], "tick": 2.6, "off": [0, 0, 2.4],
+          "ext": [[[41, 2, 3.2], [41, 2, 12.6]], [[41, 14, 3.2], [41, 14, 12.6]]]
+        },
+        {
+          "label": "clip", "a": [65.4, 9, 17.6], "b": [76, 9, 28], "tick": 2.0, "off": [2, 0, 2.5], "at": 1
+        }
+      ],
+      "info": [
+        ["File", "cover_65x17x24_both_clips_v5.stl"],
+        ["Volume", "8.5 cm³"],
+        ["Layer", "0.20 mm"],
+        ["Walls", "3"],
+        ["Infill", "15 %"],
+        ["Orientation", "opening up"],
+        ["Supports", "clip tips only"]
+      ],
+      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. PETG keeps the snap clips tough; keep the 0.7 mm gap beside each pole empty."
+    }
+  ]
+}
