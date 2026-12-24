@@ -35,6 +35,7 @@ npx esbuild --bundle src/main.js --format=iife --minify \
 | --- | --- |
 | `id` | stable identifier, used in the URL hash (`#id`) |
 | `name` | shown in the header and the selector |
+| `short` | optional compact label for the visible model switcher |
 | `file` | STL path relative to `parts/` |
 | `size` | overall bbox `[X, Y, Z]` mm — drives camera framing |
 | `frame` | solid body `[X, Y]` mm without protrusions — drives centring |

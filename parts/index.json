@@ -184,7 +184,8 @@
           "Left/right and top/bottom"
         ]
       ],
-      "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 260 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end."
+      "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 260 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
+      "short": "260 mm frame"
     },
     {
       "id": "v-braced-frame-248x100x35",
@@ -369,7 +370,8 @@
           "Left/right and top/bottom"
         ]
       ],
-      "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 248 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end."
+      "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 248 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
+      "short": "248 mm frame"
     },
     {
       "id": "clip-cover-65x17x24",
@@ -653,7 +655,8 @@
           1.75
         ],
         "fov": 32
-      }
+      },
+      "short": "Clip cover"
     }
   ]
 }

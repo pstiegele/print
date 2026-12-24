@@ -45,6 +45,9 @@
   }
   select:hover{background-color:rgba(255,255,255,.09)}
   select option{background:#161a21;color:#e6eaf2}
+  .models{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .models button{padding:7px 11px;font-size:11.5px;border-radius:999px;background:rgba(255,255,255,.055)}
+  .models button.on{background:#e9edf5;border-color:#e9edf5;color:#141820}
   button{font:600 12px/1 var(--sans);color:#ccd4e0;background:rgba(255,255,255,.045);
     border:1px solid var(--line);padding:9px 13px;border-radius:999px;cursor:pointer;
     transition:background .16s,color .16s,border-color .16s,transform .1s;white-space:nowrap}
@@ -120,6 +123,7 @@
       <span class="badge good" id="stateBadge">fixed</span>
       <span class="chip good" id="clipCount"></span></h1>
     <p class="sub" id="partDesc"></p>
+    <nav class="models" id="modelTabs" aria-label="Models"></nav>
   </div>
   <div class="tools">
     <select id="partSel" aria-label="Select part"></select>
@@ -150,6 +154,45 @@
   <p id="fallbackMsg">3D view needs WebGL — here is a static preview. The STL can still be downloaded.</p>
 </div>
 
-<script defer src="app.js"></script>
+<script>
+(async () => {
+  const BASE = /\/viewer(\/|$)/.test(location.pathname) ? '../' : './';
+  const nav = document.getElementById('modelTabs');
+  let parts = [];
+  try {
+    const res = await fetch(BASE + 'parts/index.json?ts=' + Date.now());
+    parts = (await res.json()).parts || [];
+  } catch (e) { return; }
+  const select = document.getElementById('partSel');
+  const mark = (id) => nav.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+  for (const p of parts) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.id = p.id;
+    b.textContent = p.short || p.name || p.id;
+    b.title = p.name || p.id;
+    b.onclick = () => {
+      const pick = () => {
+        if (![...select.options].some((o) => o.value === p.id)) return false;
+        select.value = p.id;
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        mark(p.id);
+        return true;
+      };
+      if (!pick()) {
+        let n = 0;
+        const t = setInterval(() => { if (pick() || ++n > 40) clearInterval(t); }, 100);
+      }
+    };
+    nav.appendChild(b);
+  }
+  select.addEventListener('change', () => mark(select.value));
+  const initial = decodeURIComponent(location.hash.slice(1));
+  if (initial) mark(initial);
+  const sync = () => { if (select.options.length) mark(select.value); else setTimeout(sync, 100); };
+  sync();
+})();
+</script>
+<script defer src="app.js?v=3"></script>
 </body>
 </html>

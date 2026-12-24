@@ -68,7 +68,7 @@ let parts = [];    // index.json contents
 // ---------------------------------------------------------------- boot
 (async () => {
   try {
-    const res = await fetch(BASE + 'parts/index.json');
+    const res = await fetch(BASE + 'parts/index.json?ts=' + Date.now());
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const index = await res.json();
     parts = index.parts || [];
