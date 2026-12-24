@@ -187,6 +187,191 @@
       "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 260 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end."
     },
     {
+      "id": "v-braced-frame-248x100x35",
+      "name": "V-braced frame 248 × 100 × 35 mm",
+      "file": "v-braced-frame-248x100x35/frame_248x100x35.stl",
+      "preview": "v-braced-frame-248x100x35/preview.jpg",
+      "size": [
+        248.0,
+        100.0,
+        35.0
+      ],
+      "frame": [
+        248.0,
+        100.0,
+        35.0
+      ],
+      "description": "Open rectangular frame with an internal V-brace and four corner holes, widened symmetrically from 200 mm to 248 mm overall width. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
+      "dims": [
+        {
+          "label": "248 mm",
+          "a": [
+            0,
+            0,
+            -10
+          ],
+          "b": [
+            248,
+            0,
+            -10
+          ],
+          "tick": 4.0,
+          "off": [
+            0,
+            0,
+            5.0
+          ],
+          "ext": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                -10
+              ]
+            ],
+            [
+              [
+                248,
+                0,
+                0
+              ],
+              [
+                260,
+                0,
+                -10
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "100 mm",
+          "a": [
+            -10,
+            0,
+            0
+          ],
+          "b": [
+            -10,
+            100,
+            0
+          ],
+          "tick": 4.0,
+          "off": [
+            0,
+            0,
+            5.0
+          ],
+          "ext": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                -10,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                100,
+                0
+              ],
+              [
+                -10,
+                100,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "35 mm",
+          "a": [
+            -10,
+            0,
+            0
+          ],
+          "b": [
+            -10,
+            0,
+            35
+          ],
+          "tick": 4.0,
+          "off": [
+            -6.0,
+            0,
+            0
+          ],
+          "ext": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                -10,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                35
+              ],
+              [
+                -10,
+                0,
+                35
+              ]
+            ]
+          ]
+        }
+      ],
+      "info": [
+        [
+          "File",
+          "frame_248x100x35.stl"
+        ],
+        [
+          "Size",
+          "260 × 100 × 35 mm"
+        ],
+        [
+          "Volume",
+          "208.8 cm³"
+        ],
+        [
+          "Walls",
+          "7 mm"
+        ],
+        [
+          "Front holes",
+          "2 × Ø 14 mm, chamfered"
+        ],
+        [
+          "Rear holes",
+          "2 × Ø 4.2 mm, countersunk"
+        ],
+        [
+          "Symmetry",
+          "Left/right and top/bottom"
+        ]
+      ],
+      "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 248 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end."
+    },
+    {
       "id": "clip-cover-65x17x24",
       "name": "Clip cover 65 × 17 × 24 mm",
       "file": "clip-cover-65x17x24/cover_65x17x24_both_clips_v8.stl",
