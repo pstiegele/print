@@ -54,8 +54,8 @@ export const P = {
     cx: 38.0,          // centred in the floor gap between ribs 3 and 4
     cy: 6.75,          // centred in the clear floor band y 2..11.5
     floorZ: 3.0,       // the cavity floor face
-    scale: 1.5,        // v3: mark enlarged 1.5x for readability (was 1.0)
-    depth: 0.8,        // v3: groove depth = 4 layers at 0.20 mm (was 0.6)
+    scale: 2.0,        // v3: mark enlarged 2.0x for readability (was 1.0)
+    depth: 1.0,        // v3: groove depth = 5 layers at 0.20 mm (was 0.6)
   },
 
   dotColPitch: 5.65, // 11 columns at 32.5 + i * 5.65 (i = -5..5)

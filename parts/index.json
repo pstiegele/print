@@ -388,7 +388,7 @@
         17.0,
         24.0
       ],
-      "description": "Replacement clip cover v3 with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles back to 3 mm top width with 2 mm extra depth to the front and flared root braces on the inner and front sides, 5 ribs with the outer two moved 2 mm outward, 38 grip dots; the “ps.” mark is debossed 0.8 mm into the cavity floor at 1.5× size.",
+      "description": "Replacement clip cover v3 with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles back to 3 mm top width with 2 mm extra depth to the front and flared root braces on the inner and front sides, 5 ribs with the outer two moved 2 mm outward, 38 grip dots; the “ps.” mark is debossed 1.0 mm into the cavity floor at 2.0× size.",
       "asFound": {
         "cut": {
           "xMin": 59.5,
@@ -614,7 +614,7 @@
         ],
         [
           "Volume",
-          "8.8 cm³"
+          "8.7 cm³"
         ],
         [
           "Layer",
@@ -638,14 +638,14 @@
         ],
         [
           "Mark",
-          "“ps.” on cavity floor, 1.5×, 0.8 mm deep"
+          "“ps.” on cavity floor, 2.0×, 1.0 mm deep"
         ],
         [
           "Version",
-          "v3 (3 mm clip top, root braces, outer ribs +2 mm, 1.5× mark)"
+          "v3 (3 mm clip top, root braces, outer ribs +2 mm, 2.0× mark)"
         ]
       ],
-      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. Print in PETG rather than PLA. The v3 clip top is back to 3 mm wide, the poles are 2 mm thicker toward the front, and flared root braces (inner + front sides) reinforce the floor joint. The “ps.” floor mark is enlarged 1.5× and 0.8 mm (4 layers) deep. Keep the 0.7 mm gap beside each pole empty.",
+      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. Print in PETG rather than PLA. The v3 clip top is back to 3 mm wide, the poles are 2 mm thicker toward the front, and flared root braces (inner + front sides) reinforce the floor joint. The “ps.” floor mark is enlarged 2.0× and 1.0 mm (5 layers) deep. Keep the 0.7 mm gap beside each pole empty.",
       "focus": {
         "label": "Show mark",
         "eye": [

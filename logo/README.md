@@ -25,15 +25,15 @@ traced to polygons — no font is needed to use the mark.
 ```js
 import { stampPolysFloor } from '../../logo/logo.mjs';
 
-const { glyphs } = stampPolysFloor(cx, cy, 1.5); // optional scale, default 1
-const stamp = prismXY(glyphs, floorZ - 0.8, floorZ + 0.05, 'EvenOdd');
-part = part.subtract(stamp);   // 0.8 mm = 4 layers at 0.2 mm exactly
+const { glyphs } = stampPolysFloor(cx, cy, 2.0); // optional scale, default 1
+const stamp = prismXY(glyphs, floorZ - 1.0, floorZ + 0.05, 'EvenOdd');
+part = part.subtract(stamp);   // 1.0 mm = 5 layers at 0.2 mm exactly
 ```
 
 Reads with +x right and +y up when looking down from above. The traced data
 is stored mirrored (wall convention); `stampPolysFloor` un-mirrors it and
 scales the whole mark about its centre (`scale` = 1 by default; the clip cover
-v3 uses 1.5× and 0.8 mm depth for readability).
+v3 uses 2.0× and 1.0 mm depth for readability).
 
 **Wall (alternative):** `stampPolys(cx, faceZ, {pad, stroke, rx})` lays the
 glyphs out in the XZ plane with a rounded frame, mirrored for a +y-facing

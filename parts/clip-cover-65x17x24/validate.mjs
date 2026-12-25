@@ -233,17 +233,17 @@ check('dot pattern mirror-symmetric about x = 32.5', unpaired.length === 0,
   unpaired.length ? unpaired.length + ' unpaired' : 'all 38 paired');
 
 // ---------------------------------------------------------------- floor mark
-// v3: "ps." debossed into the cavity floor, enlarged 1.5x (~11.9 x 6.2 mm)
-// and 0.8 mm deep (4 layers); it sits across the middle of the clear floor
-// band in front of the ribs (y < 10.1, rib fronts start at y = 11.5).
+// v3: "ps." debossed into the cavity floor, enlarged 2.0x (~15.9 x 8.3 mm)
+// and 1.0 mm deep (5 layers); it sits across the middle of the clear floor
+// band in front of the ribs (y = 2.6..10.9, rib fronts start at y = 11.5).
 // Vertical rays from above must hit either the floor face (z = 3.0) or the
-// groove bottom (z = 2.20) — nothing else, nothing deeper, no breakthrough.
+// groove bottom (z = 2.00) — nothing else, nothing deeper, no breakthrough.
 {
-  const FLOOR = 3.0, DEPTH = 0.8;
+  const FLOOR = 3.0, DEPTH = 1.0;
   let faceHits = 0, grooveHits = 0, misses = 0, deeper = 0;
   let xMin = 1e9, xMax = -1e9, yMin = 1e9, yMax = -1e9;
-  for (let y = 3.2; y <= 10.3; y += 0.08) {
-    for (let x = 31.5; x <= 44.5; x += 0.08) {
+  for (let y = 2.3; y <= 11.2; y += 0.08) {
+    for (let x = 29.0; x <= 47.0; x += 0.08) {
       const h = rayHits([x, y, 20], [0, 0, -1], 20);
       if (!h.length) { misses++; continue; }
       const z = 20 - h[0];
@@ -259,15 +259,15 @@ check('dot pattern mirror-symmetric about x = 32.5', unpaired.length === 0,
   const total = faceHits + grooveHits + misses + deeper;
   check('mark: floor face clean above, no breakthrough below', deeper === 0 && misses === 0,
     `${faceHits} face / ${grooveHits} groove rays`);
-  check('mark: grooves exactly 0.8 mm deep (4 layers at 0.2 mm)', grooveHits > total * 0.08,
+  check('mark: grooves exactly 1.0 mm deep (5 layers at 0.2 mm)', grooveHits > total * 0.08,
     `${(100 * grooveHits / total).toFixed(0)}% of the patch is grooved`);
-  check('mark 1.5x size clear of front wall and rib fronts',
-    xMin > 31.8 && xMax < 44.2 && yMin > 3.4 && yMax < 10.1 &&
-    Math.abs((xMax - xMin) - 11.93) < 0.25 && Math.abs((yMax - yMin) - 6.23) < 0.25,
+  check('mark 2.0x size clear of front wall and rib fronts',
+    xMin > 29.7 && xMax < 46.3 && yMin > 2.4 && yMax < 11.1 &&
+    Math.abs((xMax - xMin) - 15.91) < 0.3 && Math.abs((yMax - yMin) - 8.30) < 0.3,
     `x ${xMin.toFixed(2)}..${xMax.toFixed(2)} (${(xMax - xMin).toFixed(2)} mm), y ${yMin.toFixed(2)}..${yMax.toFixed(2)} (${(yMax - yMin).toFixed(2)} mm)`);
   // glyphs: separate groove segments along the mark's centreline
   let segs = 0, inGroove = false;
-  for (let x = 31.5; x <= 44.5; x += 0.04) {
+  for (let x = 29.0; x <= 47.0; x += 0.04) {
     const h = rayHits([x, 6.75, 20], [0, 0, -1], 20);
     const z = h.length ? 20 - h[0] : 99;
     const g = h.length && Math.abs(z - (FLOOR - DEPTH)) <= 0.08;
