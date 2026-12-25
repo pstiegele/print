@@ -1,4 +1,4 @@
-// Replacement cover for the red plastic clip part (v2 public revision).
+// Replacement cover for the red plastic clip part (v3 public revision).
 // All dimensions in millimetres, measured from the reference photos.
 // Coordinate system: X = length (0..L), Y = depth (0 = front face), Z = height (0 = print bed).
 
@@ -33,12 +33,16 @@ export const P = {
   ribTopGap: 4.6,    // gap between rib tip and arch top edge
 
   // Free-standing clip poles + hooks (separated from the back wall by a 0.7 mm gap)
-  // v2: clips thickened 2.0 mm toward the inside and 2.0 mm toward the front;
-  // the 0.7 mm air gap to the back wall (y = 14.0) is unchanged.
-  poleW: 5.0,        // v2: 3.0 + 2.0 mm inward: left [0.0..5.0], right [60.0..65.0]
+  // v3: clip top width is back to the original 3.0 mm (the mating width matters);
+  // the pole stays 2.0 mm thicker toward the front from v2, and gets a flared
+  // root brace on its inner and front sides to stop it snapping off at the floor.
+  // The 0.7 mm air gap to the back wall (y = 14.0) is unchanged.
+  poleW: 3.0,        // v3: original 3.0 mm width at the top/hook: left [0.0..3.0], right [62.0..65.0]
   poleGap: 0.7,      // unchanged air gap between back wall inner face (y=14.0) and pole back face (y=13.3)
   poleY0: 7.8,       // v2: 9.8 - 2.0 mm thicker toward the front
-  poleY1: 13.3,      // pole back face unchanged (now 5.5 mm pole depth in Y)
+  poleY1: 13.3,      // pole back face unchanged (5.5 mm pole depth in Y)
+  rootBrace: 1.5,    // v3: root brace reach at the floor (inward in X and toward front in Y)
+  rootBraceH: 6.0,   // v3: root brace height above cavity floor (z = 3 .. 9)
   clipOut: 3.5,      // hook protrusion beyond the pole outer face (0.35 cm)
   clipBottom: 14.8,  // flat underside height of the hook
   clipTopRoot: 17.6, // flat top height over the pole
@@ -142,6 +146,15 @@ export function prismXZMulti(polys, y0, y1, fillRule) {
   return Manifold.extrude(cs, y1 - y0, 0).rotate([-90, 0, 0]).translate([0, y0, 0]);
 }
 
+/** Extrude a polygon drawn in the YZ plane from x0 to x1 along +X. */
+export function prismYZ(points, x0, x1) {
+  // Reuse prismXZ with (y, z) as its (first, second) axes: it yields (y, t, z).
+  // Rotate +90° about Z -> (-t, y, z), then shift by x1 -> (x1 - t, y, z).
+  return prismXZ(points, 0, x1 - x0)
+    .rotate([0, 0, 90])
+    .translate([x1, 0, 0]);
+}
+
 // ---------- main body -----------------------------------------------------
 export function buildBody() {
   const plan = CrossSection.ofPolygons([roundedRect(P.L, P.D, P.planR, 16)]);
@@ -236,14 +249,14 @@ export function buildRibs() {
 
 // ---------- free-standing clip pole + hook --------------------------------
 // Each clip sits on its own vertical pole rising from the floor (z = floor - 0.5)
-// at y = poleY0..poleY1 (7.8..13.3 in v2), separated from the back wall (y = 14.0..17.0)
+// at y = poleY0..poleY1 (7.8..13.3), separated from the back wall (y = 14.0..17.0)
 // by a 0.7 mm air gap so it is completely independent of the back plate.
 export function poleAndClipProfile(sign) {
   // sign = +1 -> right end, -1 -> left end.
   // Local x is measured outward from the pole's outer face (x = 0 at the floor end:
   // x = 0 on left, x = L on right; x < 0 is the pole shaft inside,
   // x > 0 is the protruding hook outside).
-  const pw = P.poleW;          // 5.0 mm pole width (thickened 2 mm inward in v2)
+  const pw = P.poleW;          // 3.0 mm top/clip width (original width, v3)
   const out = P.clipOut;       // 3.5 mm hook protrusion
   const zBase = P.floor - 0.5; // sink 0.5 mm into the floor for a clean union
   const rTip = 0.35;
@@ -282,6 +295,44 @@ export function buildClip(sign) {
   return solid;
 }
 
+// v3: flared root brace around the pole bottom — a wedge on the inner side
+// (X) and a wedge on the front side (Y), each reaching P.rootBrace at the
+// cavity floor and tapering to the pole at z = floor + rootBraceH. The pole
+// keeps its 3.0 mm width above the brace, and the back face stays at y = 13.3
+// so the 0.7 mm gap to the back wall is untouched.
+export function buildClipRootBrace(sign) {
+  const pw = P.poleW;
+  const g = P.rootBrace;
+  const h = P.rootBraceH;
+  const z0 = P.floor;
+  const zs = z0 - 0.5; // sink 0.5 mm into the floor for a clean union
+  const outerX = sign > 0 ? P.L - P.inset : P.inset;
+  const xAt = (localX) => outerX + sign * localX;
+
+  const overlap = 0.5; // overlap 0.5 mm into the pole so the union is solid
+
+  // Inner-side wedge: profile in XZ, extruded across the pole depth.
+  const inner = prismXZ([
+    [xAt(-pw - g), zs],
+    [xAt(-pw - g), z0],
+    [xAt(-pw), z0 + h],
+    [xAt(-pw + overlap), z0 + h],
+    [xAt(-pw + overlap), zs],
+  ], P.poleY0, P.poleY1);
+
+  // Front-side wedge: profile in YZ, extruded across the pole width.
+  const xInner = xAt(-pw);
+  const front = prismYZ([
+    [P.poleY0 - g, zs],
+    [P.poleY0 - g, z0],
+    [P.poleY0, z0 + h],
+    [P.poleY0 + overlap, z0 + h],
+    [P.poleY0 + overlap, zs],
+  ], Math.min(outerX, xInner), Math.max(outerX, xInner));
+
+  return inner.add(front);
+}
+
 export function buildClips() {
   return buildClip(1).add(buildClip(-1));
 }
@@ -314,8 +365,12 @@ export function buildPart({ dots = true, clips = 'both' } = {}) {
     const lattice = buildDotLattice();
     part = part.add(lattice.solid);
   }
-  if (clips === 'both') part = part.add(buildClip(1)).add(buildClip(-1));
-  else if (clips === 'left') part = part.add(buildClip(-1));
+  if (clips === 'both') {
+    part = part.add(buildClip(1)).add(buildClip(-1))
+      .add(buildClipRootBrace(1)).add(buildClipRootBrace(-1));
+  } else if (clips === 'left') {
+    part = part.add(buildClip(-1)).add(buildClipRootBrace(-1));
+  }
   return part;
 }
 

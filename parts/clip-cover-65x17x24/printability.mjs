@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v2.stl');
+const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v3.stl');
 const LAYER = 0.2;
 const CELL = 0.2;
 

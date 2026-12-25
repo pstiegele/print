@@ -65,7 +65,7 @@ logo/
 parts/
   index.json                      part catalogue (the viewer reads this)
   clip-cover-65x17x24/
-    cover_65x17x24_both_clips_v2.stl
+    cover_65x17x24_both_clips_v3.stl
     preview.jpg                    static fallback / card image
     part.mjs                       parametric model (manifold-3d)
     validate.mjs                   independent ray-cast validation (25 checks)
