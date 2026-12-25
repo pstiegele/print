@@ -5,7 +5,7 @@ A small collection of 3D-printable replacement parts, each with an interactive
 
 - **Parts** live in [`parts/`](parts/) — one folder per part, with the STL,
   a static preview, notes and (where it exists) the parametric source.
-- **Logo** lives in [`logo/`](logo/) — the “pstiegele” maker's mark, debossed
+- **Logo** lives in [`logo/`](logo/) — the “ps.” maker's mark, debossed
   into each part (see [logo/README.md](logo/README.md) to apply it to new parts).
 - **Viewer** lives in [`viewer/`](viewer/) — an independent tool. It lists every
   part from [`parts/index.json`](parts/index.json), loads the selected STL in the

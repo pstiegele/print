@@ -18,6 +18,8 @@ into the cavity floor, between two ribs.
   The back face stays at y = 13.3, so the **0.7 mm air gap is unchanged**.
 - Outer ribs keep the v2 **+2.0 mm outward** shift: centres are
   8.5 / 21.5 / 32.5 / 43.5 / 56.5 mm (was 10.5 / 21.5 / 32.5 / 43.5 / 54.5).
+- **“ps.” floor mark enlarged 1.5×** (~11.9 × 6.2 mm, was ~8.0 × 4.15 mm) and
+  deepened from 0.6 to **0.8 mm** (4 layers at 0.20 mm) for readability.
 - Print in **PETG** rather than PLA; PLA is brittle at the clip root.
 
 - STL: `cover_65x17x24_both_clips_v3.stl` — print it floor-down, cavity opening up
@@ -47,7 +49,7 @@ into the cavity floor, between two ribs.
 | Clip root brace (v3) | 1.5 mm reach at the floor (inner + front sides), 6 mm high (z 3–9) |
 | Hooks | 3.5 mm reach, flat underside at 14.8, top 17.6 |
 | Grip dots on the back plate | 38, 11 columns (3,3,3,4,4,4,4,4,3,3,3), Ø 1.9 × 0.6 |
-| Maker's mark | “pstiegele” stamp, 24 × 6.5 mm, 0.55 mm deep, front wall inside |
+| Maker's mark | “ps.” floor mark, ~11.9 × 6.2 mm (1.5×), 0.8 mm deep (4 layers) |
 
 Overall 72.0 × 17.6 × 24.0 mm, ~8.8 cm³, 5 686 triangles.
 
@@ -58,8 +60,9 @@ Tree supports under the two hook lips only. **Print in PETG, not PLA** — the
 prototype clips broke at the floor root and PLA is brittle exactly there; the
 v3 root braces add material at that joint and print support-free. The mark sits
 on the floor face and is a pure recess — the layer simulation shows zero
-unsupported cells from it. The ExtraBlack strokes (≈ 1 mm) and the p’s counter
-(0.9 mm) are comfortable for a 0.4 mm nozzle.
+unsupported cells from it. At 1.5× the ExtraBlack strokes are ≈ 1.5 mm and the
+p’s counter ≈ 1.4 mm — comfortable for a 0.4 mm nozzle, and still a pure floor
+recess with zero supports.
 
 ## Rebuilding
 

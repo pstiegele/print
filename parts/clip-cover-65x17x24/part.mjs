@@ -54,7 +54,8 @@ export const P = {
     cx: 38.0,          // centred in the floor gap between ribs 3 and 4
     cy: 6.75,          // centred in the clear floor band y 2..11.5
     floorZ: 3.0,       // the cavity floor face
-    depth: 0.6,        // groove depth = 3 layers at 0.20 mm exactly
+    scale: 1.5,        // v3: mark enlarged 1.5x for readability (was 1.0)
+    depth: 0.8,        // v3: groove depth = 4 layers at 0.20 mm (was 0.6)
   },
 
   dotColPitch: 5.65, // 11 columns at 32.5 + i * 5.65 (i = -5..5)
@@ -195,7 +196,7 @@ export function buildBody() {
   // Deboss the "ps." mark into the cavity floor (between two rib feet)
   if (P.mark.on) {
     const m = P.mark;
-    const { glyphs } = stampPolysFloor(m.cx, m.cy);
+    const { glyphs } = stampPolysFloor(m.cx, m.cy, m.scale ?? 1);
     const stamp = prismXY(glyphs, m.floorZ - m.depth, m.floorZ + 0.05, 'EvenOdd');
     body = body.subtract(stamp);
   }

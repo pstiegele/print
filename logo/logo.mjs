@@ -19,12 +19,16 @@ export const LOGO = {
 
 /** Glyph polygons laid out for a horizontal floor face, reading with +x right.
  *  The traced data is stored mirrored (wall convention); this un-mirrors it:
- *  a viewer looking down from +z with +y up sees the text left-to-right. */
-export function stampPolysFloor(cx, cy) {
+ *  a viewer looking down from +z with +y up sees the text left-to-right.
+ *  `scale` multiplies the whole mark about its centre (default 1). */
+export function stampPolysFloor(cx, cy, scale = 1) {
   const b = LOGO.bbox;
   const zc = (b.zTop + b.zBot) / 2;
-  const glyphs = LOGO.glyphPolys.map((p) => p.map(([x, z]) => [cx - x, cy + (z - zc)]));
-  return { glyphs, baselineY: cy - zc };
+  const glyphs = LOGO.glyphPolys.map((p) => p.map(([x, z]) => [
+    cx - x * scale,
+    cy + (z - zc) * scale,
+  ]));
+  return { glyphs, baselineY: cy - zc * scale };
 }
 
 /** Rounded rectangle centred on (cx, cz), CCW polygon. */

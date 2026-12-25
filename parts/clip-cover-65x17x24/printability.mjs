@@ -88,7 +88,7 @@ for (let iy = 0; iy < NY; iy++) {
 function classify(x, y, z) {
   if (y > 17.0) return 'grip dots (45°+ dome flanks)';
   if (z > 14.0 && (x < 5 || x > 60) && y > 7.4 && y < 13.5) return 'clip hook undersides';
-  if (z < 3.2 && x > 33 && x < 43) return 'FLOOR MARK region';
+  if (z < 3.2 && x > 31 && x < 45) return 'FLOOR MARK region';
   if (z < 3.2) return 'floor';
   return 'body (arch/back wall)';
 }
@@ -132,4 +132,4 @@ for (const w of worst.slice(0, 12)) {
 const markLayers = worst.filter((w) => w.spots.length && w.spots[0][2] < 3.4 && classify(...w.spots[0]).includes('MARK'));
 const markArea = worst.filter((w) => w.spots.some((s) => classify(...s).includes('MARK'))).reduce((a, w) => a + w.area, 0);
 console.log(`\nunsupported area at the FLOOR MARK: ${markArea === 0 ? '0 mm² — the mark adds no supports and no overhangs' : markArea.toFixed(2) + ' mm²'}`);
-console.log(markLayers.length ? JSON.stringify(markLayers) : 'no unsupported cells found in the mark region (x 33..43, z < 3.2)');
+console.log(markLayers.length ? JSON.stringify(markLayers) : 'no unsupported cells found in the mark region (x 31..45, z < 3.2)');
