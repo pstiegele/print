@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v3.stl');
+const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v4.stl');
 const LAYER = 0.2;
 const CELL = 0.2;
 
@@ -87,7 +87,7 @@ for (let iy = 0; iy < NY; iy++) {
 // ---------------------------------------------------------------- support check
 function classify(x, y, z) {
   if (y > 17.0) return 'grip dots (45°+ dome flanks)';
-  if (z > 14.0 && (x < 5 || x > 60) && y > 7.4 && y < 13.5) return 'clip hook undersides';
+  if (z > 14.0 && (x < 5 || x > 60) && y > 9.6 && y < 13.5) return 'clip hook undersides';
   if (z < 3.2 && x > 28 && x < 48) return 'FLOOR MARK region';
   if (z < 3.2) return 'floor';
   return 'body (arch/back wall)';

@@ -1,4 +1,4 @@
-// Replacement cover for the red plastic clip part (v3 public revision).
+// Replacement cover for the red plastic clip part (v4 public revision).
 // All dimensions in millimetres, measured from the reference photos.
 // Coordinate system: X = length (0..L), Y = depth (0 = front face), Z = height (0 = print bed).
 
@@ -33,16 +33,15 @@ export const P = {
   ribTopGap: 4.6,    // gap between rib tip and arch top edge
 
   // Free-standing clip poles + hooks (separated from the back wall by a 0.7 mm gap)
-  // v3: clip top width is back to the original 3.0 mm (the mating width matters);
-  // the pole stays 2.0 mm thicker toward the front from v2, and gets a flared
-  // root brace on its inner and front sides to stop it snapping off at the floor.
-  // The 0.7 mm air gap to the back wall (y = 14.0) is unchanged.
-  poleW: 3.0,        // v3: original 3.0 mm width at the top/hook: left [0.0..3.0], right [62.0..65.0]
+  // v4: hook Y width reduced 40% (5.5 -> 3.3 mm); 3.0 mm X width kept.
+  // The root gets a wide, tall flared pedestal (hull) so the narrower pole no
+  // longer snaps off at the floor. Back face stays at y = 13.3 -> 0.7 mm gap unchanged.
+  poleW: 3.0,        // 3.0 mm top width in X: left [0.0..3.0], right [62.0..65.0]
   poleGap: 0.7,      // unchanged air gap between back wall inner face (y=14.0) and pole back face (y=13.3)
-  poleY0: 7.8,       // v2: 9.8 - 2.0 mm thicker toward the front
-  poleY1: 13.3,      // pole back face unchanged (5.5 mm pole depth in Y)
-  rootBrace: 1.5,    // v3: root brace reach at the floor (inward in X and toward front in Y)
-  rootBraceH: 6.0,   // v3: root brace height above cavity floor (z = 3 .. 9)
+  poleY0: 10.0,      // v4: 13.3 - 3.3 (hook/pole Y width cut 40% from v2/v3 5.5)
+  poleY1: 13.3,      // pole back face unchanged (3.3 mm depth in Y at the top)
+  rootBrace: 3.0,    // v4: flared root pedestal reach at floor on inner (X) + front (Y) sides
+  rootBraceH: 7.0,   // v4: pedestal rises from the floor (z=3) to z=10
   clipOut: 3.5,      // hook protrusion beyond the pole outer face (0.35 cm)
   clipBottom: 14.8,  // flat underside height of the hook
   clipTopRoot: 17.6, // flat top height over the pole
@@ -296,42 +295,34 @@ export function buildClip(sign) {
   return solid;
 }
 
-// v3: flared root brace around the pole bottom — a wedge on the inner side
-// (X) and a wedge on the front side (Y), each reaching P.rootBrace at the
-// cavity floor and tapering to the pole at z = floor + rootBraceH. The pole
-// keeps its 3.0 mm width above the brace, and the back face stays at y = 13.3
-// so the 0.7 mm gap to the back wall is untouched.
+// v4: flared root pedestal around the pole bottom, built as the convex hull
+// of the bottom footprint (pole footprint + rootBrace reach inward in X and
+// toward the front in Y) and the pole footprint at z = floor + rootBraceH.
+// The outer face and back face stay flush with the pole (so the 0.7 mm gap to
+// the back wall is untouched), and the pedestal is self-supporting.
 export function buildClipRootBrace(sign) {
   const pw = P.poleW;
   const g = P.rootBrace;
   const h = P.rootBraceH;
+  const zs = P.floor - 0.5; // sink 0.5 mm into the floor for a clean union
   const z0 = P.floor;
-  const zs = z0 - 0.5; // sink 0.5 mm into the floor for a clean union
+  const zt = P.floor + h;
   const outerX = sign > 0 ? P.L - P.inset : P.inset;
   const xAt = (localX) => outerX + sign * localX;
 
-  const overlap = 0.5; // overlap 0.5 mm into the pole so the union is solid
+  const bx0 = Math.min(outerX, xAt(-pw - g));
+  const bx1 = Math.max(outerX, xAt(-pw - g));
+  const tx0 = Math.min(outerX, xAt(-pw));
+  const tx1 = Math.max(outerX, xAt(-pw));
+  const by0 = P.poleY0 - g;
+  const ty0 = P.poleY0;
 
-  // Inner-side wedge: profile in XZ, extruded across the pole depth.
-  const inner = prismXZ([
-    [xAt(-pw - g), zs],
-    [xAt(-pw - g), z0],
-    [xAt(-pw), z0 + h],
-    [xAt(-pw + overlap), z0 + h],
-    [xAt(-pw + overlap), zs],
-  ], P.poleY0, P.poleY1);
-
-  // Front-side wedge: profile in YZ, extruded across the pole width.
-  const xInner = xAt(-pw);
-  const front = prismYZ([
-    [P.poleY0 - g, zs],
-    [P.poleY0 - g, z0],
-    [P.poleY0, z0 + h],
-    [P.poleY0 + overlap, z0 + h],
-    [P.poleY0 + overlap, zs],
-  ], Math.min(outerX, xInner), Math.max(outerX, xInner));
-
-  return inner.add(front);
+  const pts = [];
+  for (const z of [zs, z0]) {
+    for (const x of [bx0, bx1]) for (const y of [by0, P.poleY1]) pts.push([x, y, z]);
+  }
+  for (const x of [tx0, tx1]) for (const y of [ty0, P.poleY1]) pts.push([x, y, zt]);
+  return Manifold.hull(pts);
 }
 
 export function buildClips() {

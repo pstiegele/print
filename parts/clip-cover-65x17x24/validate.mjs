@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v3.stl');
+const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v4.stl');
 const buf = fs.readFileSync(file);
 const n = buf.readUInt32LE(80);
 const tris = [];
@@ -101,16 +101,16 @@ check('front wall spans 65.0 mm (x 0.0..65.0) at y = 1.0, z = 5.0, matching the 
 // Ray along +Y at (x = 1.5, z = 11.0) through left pole and back wall
 const leftPoleY = groups(rayHits([1.5, 0, 11.0], [0, 1, 0]));
 const rightPoleY = groups(rayHits([63.5, 0, 11.0], [0, 1, 0]));
-check('left pole stands in cavity at y 7.8..13.3 (thickened 2 mm to the front; separate from back wall 14..17)',
+check('left pole top Y-width 3.3 mm at y 10.0..13.3 (40% less than v3; separate from back wall 14..17)',
   leftPoleY.length >= 4 &&
-  Math.abs(leftPoleY[0] - 7.8) < 0.08 &&
+  Math.abs(leftPoleY[0] - 10.0) < 0.08 &&
   Math.abs(leftPoleY[1] - 13.3) < 0.08 &&
   Math.abs(leftPoleY[2] - 14.0) < 0.08 &&
   Math.abs(leftPoleY[3] - 17.0) < 0.08,
   leftPoleY.map((y) => y.toFixed(2)).join(', '));
-check('right pole stands in cavity at y 7.8..13.3 (thickened 2 mm to the front; separate from back wall 14..17)',
+check('right pole top Y-width 3.3 mm at y 10.0..13.3 (40% less than v3; separate from back wall 14..17)',
   rightPoleY.length >= 4 &&
-  Math.abs(rightPoleY[0] - 7.8) < 0.08 &&
+  Math.abs(rightPoleY[0] - 10.0) < 0.08 &&
   Math.abs(rightPoleY[1] - 13.3) < 0.08 &&
   Math.abs(rightPoleY[2] - 14.0) < 0.08 &&
   Math.abs(rightPoleY[3] - 17.0) < 0.08,
@@ -135,24 +135,34 @@ check('left & right pole top X-width 3.0 mm (0.0..3.0 and 62.0..65.0)',
   Math.abs(poleRX[0] - 62.0) < 0.05 && Math.abs(poleRX[1] - 65.0) < 0.05,
   `L=${poleLX.map((x) => x.toFixed(2)).join('..')} R=${poleRX.map((x) => x.toFixed(2)).join('..')}`);
 
-// v3 root brace: 1.5 mm reach at the floor (z=3), 6 mm high -> 1.25 mm at z=4.0.
+// v4 root pedestal: 3.0 mm reach at the floor (z=3), 7 mm high -> 3*(6/7)=2.571 mm at z=4.0.
+const REACH4 = 3.0 * (1 - 1 / 7);
 const braceLX = groups(rayHits([-5, 11.5, 4.0], [1, 0, 0], 12)).map((t) => t - 5);
 const braceRX = groups(rayHits([58, 11.5, 4.0], [1, 0, 0], 12)).map((t) => t + 58);
-check('root brace widens inner side at z=4.0 (left 0.0..4.25, right 60.75..65.0)',
+check('root pedestal widens inner side at z=4.0 (left 0..5.57, right 59.43..65.0)',
   braceLX.length === 2 && braceRX.length === 2 &&
-  Math.abs(braceLX[0]) < 0.05 && Math.abs(braceLX[1] - 4.25) < 0.12 &&
-  Math.abs(braceRX[0] - 60.75) < 0.12 && Math.abs(braceRX[1] - 65.0) < 0.05,
+  Math.abs(braceLX[0]) < 0.05 && Math.abs(braceLX[1] - (3.0 + REACH4)) < 0.12 &&
+  Math.abs(braceRX[0] - (62.0 - REACH4)) < 0.12 && Math.abs(braceRX[1] - 65.0) < 0.05,
   `L=${braceLX.map((x) => x.toFixed(2)).join('..')} R=${braceRX.map((x) => x.toFixed(2)).join('..')}`);
 
 const braceFL = groups(rayHits([1.5, 3, 4.0], [0, 1, 0])).map((t) => t + 3);
 const braceFR = groups(rayHits([63.5, 3, 4.0], [0, 1, 0])).map((t) => t + 3);
-check('root brace widens front side to y=6.55 at z=4.0; back face 13.3 / 0.7 mm gap unchanged',
+check('root pedestal widens front side to y=7.43 at z=4.0; back face 13.3 / 0.7 mm gap unchanged',
   braceFL.length >= 4 && braceFR.length >= 4 &&
-  Math.abs(braceFL[0] - 6.55) < 0.12 && Math.abs(braceFR[0] - 6.55) < 0.12 &&
+  Math.abs(braceFL[0] - (10.0 - REACH4)) < 0.12 && Math.abs(braceFR[0] - (10.0 - REACH4)) < 0.12 &&
   Math.abs(braceFL[1] - 13.3) < 0.08 && Math.abs(braceFR[1] - 13.3) < 0.08 &&
   Math.abs(braceFL[2] - 14.0) < 0.08 && Math.abs(braceFR[2] - 14.0) < 0.08 &&
   Math.abs(braceFL[3] - 17.0) < 0.08 && Math.abs(braceFR[3] - 17.0) < 0.08,
   `L=${braceFL.map((y) => y.toFixed(2)).join(',')} R=${braceFR.map((y) => y.toFixed(2)).join(',')}`);
+
+// Hook Y width (v4: 3.3 mm = 40% narrower than v3 5.5 mm)
+const hookYL = groups(rayHits([-1.5, 3, 15.2], [0, 1, 0])).map((t) => t + 3);
+const hookYR = groups(rayHits([66.5, 3, 15.2], [0, 1, 0])).map((t) => t + 3);
+check('hook width in Y is 3.3 mm (y 10.0..13.3, 40% less than 5.5)',
+  hookYL.length === 2 && hookYR.length === 2 &&
+  Math.abs(hookYL[0] - 10.0) < 0.08 && Math.abs(hookYL[1] - 13.3) < 0.08 &&
+  Math.abs(hookYR[0] - 10.0) < 0.08 && Math.abs(hookYR[1] - 13.3) < 0.08,
+  `L=${hookYL.map((y) => y.toFixed(2)).join('..')} R=${hookYR.map((y) => y.toFixed(2)).join('..')}`);
 
 // Clip hook reach (3.5 mm = 0.35 cm beyond the pole outer face)
 const hookLX = groups(rayHits([-5, 11.5, 15.2], [1, 0, 0], 12)).map((t) => t - 5);

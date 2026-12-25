@@ -375,8 +375,8 @@
     },
     {
       "id": "clip-cover-65x17x24",
-      "name": "Clip cover 65 × 17 × 24 mm (v3)",
-      "file": "clip-cover-65x17x24/cover_65x17x24_both_clips_v3.stl",
+      "name": "Clip cover 65 × 17 × 24 mm (v4)",
+      "file": "clip-cover-65x17x24/cover_65x17x24_both_clips_v4.stl",
       "preview": "clip-cover-65x17x24/preview.jpg",
       "size": [
         72.0,
@@ -388,10 +388,10 @@
         17.0,
         24.0
       ],
-      "description": "Replacement clip cover v3 with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles back to 3 mm top width with 2 mm extra depth to the front and flared root braces on the inner and front sides, 5 ribs with the outer two moved 2 mm outward, 38 grip dots; the “ps.” mark is debossed 1.0 mm into the cavity floor at 2.0× size.",
+      "description": "Replacement clip cover v4 with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles 3.0 × 3.3 mm at the top (hook width cut 40%) on wide flared root pedestals, 5 ribs with the outer two moved 2 mm outward, 38 grip dots; the “ps.” mark is debossed 1.0 mm into the cavity floor at 2.0× size.",
       "asFound": {
         "cut": {
-          "xMin": 59.5,
+          "xMin": 58.5,
           "yMin": 6.0,
           "yMax": 13.65,
           "zMin": 3.6
@@ -610,11 +610,11 @@
       "info": [
         [
           "File",
-          "cover_65x17x24_both_clips_v3.stl"
+          "cover_65x17x24_both_clips_v4.stl"
         ],
         [
           "Volume",
-          "8.7 cm³"
+          "8.6 cm³"
         ],
         [
           "Layer",
@@ -622,11 +622,11 @@
         ],
         [
           "Walls",
-          "3"
+          "4"
         ],
         [
           "Infill",
-          "15 %"
+          "25 %"
         ],
         [
           "Orientation",
@@ -634,18 +634,22 @@
         ],
         [
           "Supports",
-          "clip tips only"
+          "hook lips only"
         ],
         [
           "Mark",
           "“ps.” on cavity floor, 2.0×, 1.0 mm deep"
         ],
         [
+          "Clip width",
+          "3.3 mm (v4, 40% less)"
+        ],
+        [
           "Version",
-          "v3 (3 mm clip top, root braces, outer ribs +2 mm, 2.0× mark)"
+          "v4 (3.3 mm hook width, flared root pedestals, 2.0× mark)"
         ]
       ],
-      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. Print in PETG rather than PLA. The v3 clip top is back to 3 mm wide, the poles are 2 mm thicker toward the front, and flared root braces (inner + front sides) reinforce the floor joint. The “ps.” floor mark is enlarged 2.0× and 1.0 mm (5 layers) deep. Keep the 0.7 mm gap beside each pole empty.",
+      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. Print in PETG rather than PLA. The v4 hook width is cut 40% to 3.3 mm at 3 mm X width, and wide flared root pedestals (outer+back faces flush, 0.7 mm back gap kept) reinforce the floor joint. Use 4 walls, 25% gyroid, slow outer walls and seams away from the clips. The “ps.” floor mark is 2.0× and 1.0 mm deep.",
       "focus": {
         "label": "Show mark",
         "eye": [
@@ -660,7 +664,7 @@
         ],
         "fov": 32
       },
-      "short": "Clip cover v3"
+      "short": "Clip cover v4"
     }
   ]
 }
