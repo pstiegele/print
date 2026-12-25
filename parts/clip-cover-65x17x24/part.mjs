@@ -1,4 +1,4 @@
-// Replacement cover for the red plastic clip part (v5).
+// Replacement cover for the red plastic clip part (v2 public revision).
 // All dimensions in millimetres, measured from the reference photos.
 // Coordinate system: X = length (0..L), Y = depth (0 = front face), Z = height (0 = print bed).
 
@@ -23,18 +23,22 @@ export const P = {
   bottomRound: 1.0,  // roundover of the bottom front/back edges
 
   // 5 internal ribs on the back wall
+  // v2: the two outermost ribs move 2 mm outward (8.5 and 56.5); inner three stay put.
   ribCount: 5,
-  ribPitch: 11.0,    // centres at 10.5, 21.5, 32.5, 43.5, 54.5
+  ribPitch: 11.0,    // centres at 10.5, 21.5, 32.5, 43.5, 54.5 before the outer shift
   ribFirst: 10.5,
+  ribOuterShift: 2.0, // v2: outermost ribs at 8.5 and 56.5 (were 10.5 / 54.5)
   ribW: 2.0,         // rib width
   ribDepths: [2.5, 1.0, 2.5, 1.0, 2.5],  // 0.25 cm / 0.1 cm alternating
   ribTopGap: 4.6,    // gap between rib tip and arch top edge
 
   // Free-standing clip poles + hooks (separated from the back wall by a 0.7 mm gap)
-  poleW: 3.0,        // pole width in X (0.3 cm): left [0.0..3.0], right [62.0..65.0]
-  poleGap: 0.7,      // air gap between back wall inner face (y=14.0) and pole back face (y=13.3)
-  poleY0: 9.8,       // pole front face (14.0 - 9.8 = 4.2 mm ~= 0.4 cm from back wall)
-  poleY1: 13.3,      // pole back face (3.5 mm pole thickness in Y)
+  // v2: clips thickened 2.0 mm toward the inside and 2.0 mm toward the front;
+  // the 0.7 mm air gap to the back wall (y = 14.0) is unchanged.
+  poleW: 5.0,        // v2: 3.0 + 2.0 mm inward: left [0.0..5.0], right [60.0..65.0]
+  poleGap: 0.7,      // unchanged air gap between back wall inner face (y=14.0) and pole back face (y=13.3)
+  poleY0: 7.8,       // v2: 9.8 - 2.0 mm thicker toward the front
+  poleY1: 13.3,      // pole back face unchanged (now 5.5 mm pole depth in Y)
   clipOut: 3.5,      // hook protrusion beyond the pole outer face (0.35 cm)
   clipBottom: 14.8,  // flat underside height of the hook
   clipTopRoot: 17.6, // flat top height over the pole
@@ -198,11 +202,16 @@ export function buildBody() {
 }
 
 // ---------- ribs ----------------------------------------------------------
+export function ribCentre(i) {
+  const shift = i === 0 ? -P.ribOuterShift : i === P.ribCount - 1 ? P.ribOuterShift : 0;
+  return P.ribFirst + i * P.ribPitch + shift;
+}
+
 export function buildRibs() {
   const yBack = P.D - P.backWall;      // 14, back wall inner face
   const ribs = [];
   for (let i = 0; i < P.ribCount; i++) {
-    const cx = P.ribFirst + i * P.ribPitch;
+    const cx = ribCentre(i);
     const depth = P.ribDepths[i] ?? 2.5;
     const zTop = Math.max(archZ(cx) - P.ribTopGap, P.floor + 6);
     const bw = (P.ribW + 0.4) / 2;
@@ -227,14 +236,14 @@ export function buildRibs() {
 
 // ---------- free-standing clip pole + hook --------------------------------
 // Each clip sits on its own vertical pole rising from the floor (z = floor - 0.5)
-// at y = poleY0..poleY1 (9.8..13.3), separated from the back wall (y = 14.0..17.0)
+// at y = poleY0..poleY1 (7.8..13.3 in v2), separated from the back wall (y = 14.0..17.0)
 // by a 0.7 mm air gap so it is completely independent of the back plate.
 export function poleAndClipProfile(sign) {
   // sign = +1 -> right end, -1 -> left end.
   // Local x is measured outward from the pole's outer face (x = 0 at the floor end:
   // x = 0 on left, x = L on right; x < 0 is the pole shaft inside,
   // x > 0 is the protruding hook outside).
-  const pw = P.poleW;          // 3.0 mm pole width
+  const pw = P.poleW;          // 5.0 mm pole width (thickened 2 mm inward in v2)
   const out = P.clipOut;       // 3.5 mm hook protrusion
   const zBase = P.floor - 0.5; // sink 0.5 mm into the floor for a clean union
   const rTip = 0.35;

@@ -1,8 +1,9 @@
 // Independent validation: reads only the exported STL and checks it against the
 // dimensions measured on the photos. Does not import the builder.
 import fs from 'node:fs';
+import path from 'node:path';
 
-const file = process.argv[2] || '/home/openchamber/workspaces/3d_printer/cover_65x17x24_both_clips_v8.stl';
+const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v2.stl');
 const buf = fs.readFileSync(file);
 const n = buf.readUInt32LE(80);
 const tris = [];
@@ -100,16 +101,16 @@ check('front wall spans 65.0 mm (x 0.0..65.0) at y = 1.0, z = 5.0, matching the 
 // Ray along +Y at (x = 1.5, z = 11.0) through left pole and back wall
 const leftPoleY = groups(rayHits([1.5, 0, 11.0], [0, 1, 0]));
 const rightPoleY = groups(rayHits([63.5, 0, 11.0], [0, 1, 0]));
-check('left pole stands in cavity at y 9.8..13.3 (separate from back wall 14..17)',
+check('left pole stands in cavity at y 7.8..13.3 (thickened 2 mm to the front; separate from back wall 14..17)',
   leftPoleY.length >= 4 &&
-  Math.abs(leftPoleY[0] - 9.8) < 0.08 &&
+  Math.abs(leftPoleY[0] - 7.8) < 0.08 &&
   Math.abs(leftPoleY[1] - 13.3) < 0.08 &&
   Math.abs(leftPoleY[2] - 14.0) < 0.08 &&
   Math.abs(leftPoleY[3] - 17.0) < 0.08,
   leftPoleY.map((y) => y.toFixed(2)).join(', '));
-check('right pole stands in cavity at y 9.8..13.3 (separate from back wall 14..17)',
+check('right pole stands in cavity at y 7.8..13.3 (thickened 2 mm to the front; separate from back wall 14..17)',
   rightPoleY.length >= 4 &&
-  Math.abs(rightPoleY[0] - 9.8) < 0.08 &&
+  Math.abs(rightPoleY[0] - 7.8) < 0.08 &&
   Math.abs(rightPoleY[1] - 13.3) < 0.08 &&
   Math.abs(rightPoleY[2] - 14.0) < 0.08 &&
   Math.abs(rightPoleY[3] - 17.0) < 0.08,
@@ -125,22 +126,24 @@ for (const z of [4.0, 7.0, 10.0, 13.0, 15.5, 17.0]) {
 check('0.7 mm air gap between poles/clips and back plate is completely clear', gapBlocked.length === 0,
   gapBlocked.length ? gapBlocked.join(' ') : 'clear at z=4..17 on both ends');
 
-// Pole X widths (3.0 mm = 0.3 cm each)
+// Pole X widths (5.0 mm = original 3.0 + 2.0 mm thickened inward)
 const poleLX = groups(rayHits([-5, 11.5, 11.0], [1, 0, 0], 12)).map((t) => t - 5);
 const poleRX = groups(rayHits([58, 11.5, 11.0], [1, 0, 0], 12)).map((t) => t + 58);
-check('left & right pole X-width 3.0 mm (0.0..3.0 and 62.0..65.0)',
+check('left & right pole X-width 5.0 mm (0.0..5.0 and 60.0..65.0)',
   poleLX.length === 2 && poleRX.length === 2 &&
-  Math.abs(poleLX[0]) < 0.05 && Math.abs(poleLX[1] - 3.0) < 0.05 &&
-  Math.abs(poleRX[0] - 62.0) < 0.05 && Math.abs(poleRX[1] - 65.0) < 0.05,
+  Math.abs(poleLX[0]) < 0.05 && Math.abs(poleLX[1] - 5.0) < 0.05 &&
+  Math.abs(poleRX[0] - 60.0) < 0.05 && Math.abs(poleRX[1] - 65.0) < 0.05,
   `L=${poleLX.map((x) => x.toFixed(2)).join('..')} R=${poleRX.map((x) => x.toFixed(2)).join('..')}`);
 
 // Clip hook reach (3.5 mm = 0.35 cm beyond the pole outer face)
 const hookLX = groups(rayHits([-5, 11.5, 15.2], [1, 0, 0], 12)).map((t) => t - 5);
 const hookRX = groups(rayHits([58, 11.5, 15.2], [1, 0, 0], 12)).map((t) => t + 58);
-check('left & right clip hooks protrude 3.5 mm (-3.5..3.0 and 62.0..68.5 at z=15.2)',
+check('left & right clip hooks protrude 3.5 mm beyond the outer faces (-3.5..5.0 and 60.0..68.5 at z=15.2)',
   hookLX.length === 2 && hookRX.length === 2 &&
   Math.abs((0 - hookLX[0]) - 3.5) < 0.12 &&
-  Math.abs((hookRX[1] - 65.0) - 3.5) < 0.12,
+  Math.abs((hookRX[1] - 65.0) - 3.5) < 0.12 &&
+  Math.abs(hookLX[1] - 5.0) < 0.08 &&
+  Math.abs(hookRX[0] - 60.0) < 0.08,
   `L=${hookLX.map((x) => x.toFixed(2)).join('..')} R=${hookRX.map((x) => x.toFixed(2)).join('..')}`);
 
 const hookZLeft = groups(rayHits([-1.5, 11.5, 0.0], [0, 0, 1]));
@@ -170,10 +173,10 @@ const depthOf = ribs.map((r) => Math.max(...r.depths));
 check('rib depths alternate 2.5 / 1.0 / 2.5 / 1.0 / 2.5 mm',
   depthOf.every((d, i) => Math.abs(d - (i % 2 === 0 ? 2.5 : 1.0)) < 0.12),
   depthOf.map((d) => d.toFixed(2)).join(' / '));
-check('ribs symmetric about 32.5 mm',
-  Math.abs((centres[0] + centres[4]) / 2 - 32.5) < 0.3 &&
-  Math.abs((centres[1] + centres[3]) / 2 - 32.5) < 0.3 &&
-  Math.abs(centres[2] - 32.5) < 0.2,
+check('outermost ribs moved 2 mm outward (centres 8.5 / 21.5 / 32.5 / 43.5 / 56.5)',
+  Math.abs(centres[0] - 8.5) < 0.2 && Math.abs(centres[1] - 21.5) < 0.2 &&
+  Math.abs(centres[2] - 32.5) < 0.2 && Math.abs(centres[3] - 43.5) < 0.2 &&
+  Math.abs(centres[4] - 56.5) < 0.2,
   centres.map((c) => c.toFixed(1)).join(' / '));
 
 // ---------------------------------------------------------------- 38 raised dots on back
