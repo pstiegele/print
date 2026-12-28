@@ -1,9 +1,195 @@
 {
   "parts": [
     {
+      "id": "v-braced-frame-248x80x35",
+      "name": "V-braced frame 248 × 80 × 35 mm",
+      "file": "v-braced-frame-248x80x35/frame_248x80x35.stl",
+      "preview": "v-braced-frame-248x80x35/preview.jpg",
+      "size": [
+        248.0,
+        80.0,
+        35.0
+      ],
+      "frame": [
+        248.0,
+        80.0,
+        35.0
+      ],
+      "description": "Open rectangular frame with an internal V-brace and four corner holes, based on the 248 mm variant with the 100 mm footprint dimension reduced to 80 mm. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
+      "dims": [
+        {
+          "label": "248 mm",
+          "a": [
+            0,
+            0,
+            -10
+          ],
+          "b": [
+            248,
+            0,
+            -10
+          ],
+          "tick": 4.0,
+          "off": [
+            0,
+            0,
+            5.0
+          ],
+          "ext": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                -10
+              ]
+            ],
+            [
+              [
+                248,
+                0,
+                0
+              ],
+              [
+                260,
+                0,
+                -10
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "80 mm",
+          "a": [
+            -10,
+            0,
+            0
+          ],
+          "b": [
+            -10,
+            80,
+            0
+          ],
+          "tick": 4.0,
+          "off": [
+            0,
+            0,
+            5.0
+          ],
+          "ext": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                -10,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                80,
+                0
+              ],
+              [
+                -10,
+                80,
+                0
+              ]
+            ]
+          ]
+        },
+        {
+          "label": "35 mm",
+          "a": [
+            -10,
+            0,
+            0
+          ],
+          "b": [
+            -10,
+            0,
+            35
+          ],
+          "tick": 4.0,
+          "off": [
+            -6.0,
+            0,
+            0
+          ],
+          "ext": [
+            [
+              [
+                0,
+                0,
+                0
+              ],
+              [
+                -10,
+                0,
+                0
+              ]
+            ],
+            [
+              [
+                0,
+                0,
+                35
+              ],
+              [
+                -10,
+                0,
+                35
+              ]
+            ]
+          ]
+        }
+      ],
+      "info": [
+        [
+          "File",
+          "frame_248x80x35.stl"
+        ],
+        [
+          "Size",
+          "248 × 80 × 35 mm"
+        ],
+        [
+          "Volume",
+          "195.0 cm³"
+        ],
+        [
+          "Walls",
+          "7 mm"
+        ],
+        [
+          "Front holes",
+          "2 × Ø 14 mm, chamfered"
+        ],
+        [
+          "Rear holes",
+          "2 × Ø 4.2 mm, countersunk"
+        ],
+        [
+          "Symmetry",
+          "Left/right and top/bottom"
+        ]
+      ],
+      "tip": "Based on the 248 mm variant; the 100 mm direction is reduced to 80 mm (8 cm). Width is 248 mm, height is 35 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
+      "short": "248×80",
+      "default": true
+    },
+    {
       "id": "v-braced-frame-260x100x35",
       "name": "V-braced frame 260 × 100 × 35 mm",
-      "default": true,
       "file": "v-braced-frame-260x100x35/frame_260x100x35.stl",
       "preview": "v-braced-frame-260x100x35/preview.jpg",
       "size": [
@@ -185,7 +371,7 @@
         ]
       ],
       "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 260 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
-      "short": "260 mm frame"
+      "short": "260×100"
     },
     {
       "id": "v-braced-frame-248x100x35",
@@ -371,7 +557,7 @@
         ]
       ],
       "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 248 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
-      "short": "248 mm frame"
+      "short": "248×100"
     },
     {
       "id": "clip-cover-65x17x24",
@@ -664,7 +850,7 @@
         ],
         "fov": 32
       },
-      "short": "Clip cover v4"
+      "short": "Clip cover"
     }
   ]
 }
