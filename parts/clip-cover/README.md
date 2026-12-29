@@ -23,7 +23,9 @@ thick at the top):
   deep** (5 layers at 0.20 mm).
 - Print in **PETG** rather than PLA; PLA is brittle at the clip root.
 
-- STL: `cover_65x17x24_both_clips_v4.stl` — print it floor-down, cavity opening up
+- STL: `versions/v4/clip-cover_v4.stl` — print it floor-down, cavity opening up
+- 3MF: `versions/v4/clip-cover_v4.3mf` — Bambu Studio project, next to the STL
+- Preview: `versions/v4/preview.jpg`
 - Source: `part.mjs` (parametric, [manifold-3d](https://github.com/elalish/manifold);
   all dimensions in the `P` object; the stamp comes from [`logo/`](../../logo/README.md))
 - `validate.mjs` checks the exported STL by ray-cast, independently of the
@@ -57,7 +59,8 @@ Overall 72.0 × 17.6 × 24.0 mm, ~8.6 cm³, 5 674 triangles.
 ## Print settings
 
 0.4 mm nozzle, 0.20 mm layers, 4 walls, 5 top/bottom layers, 25 % gyroid
-infill. Tree supports under the two hook lips only. **Print in PETG, not PLA** —
+infill recommended for strength (the included 3MF project is saved with 3 walls
+and 15 % gyroid). Tree supports under the two hook lips only. **Print in PETG, not PLA** —
 the prototype clips broke at the floor root and PLA is brittle exactly there;
 the v4 root pedestals add material at that joint and print support-free. Slow
 the outer wall to ~120–150 mm/s and keep seams away from the clip poles. The mark sits

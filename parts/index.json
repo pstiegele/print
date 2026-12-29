@@ -1,856 +1,1157 @@
 {
-  "parts": [
+  "schema": 2,
+  "models": [
     {
-      "id": "v-braced-frame-248x80x35",
-      "name": "V-braced frame 248 × 80 × 35 mm",
-      "file": "v-braced-frame-248x80x35/frame_248x80x35.stl",
-      "preview": "v-braced-frame-248x80x35/preview.jpg",
-      "size": [
-        248.0,
-        80.0,
-        35.0
+      "id": "monitor-stand",
+      "name": "Monitor stand",
+      "short": "Monitor stand",
+      "category": "Desk",
+      "tags": [
+        "monitor",
+        "stand",
+        "riser",
+        "wooden board"
       ],
-      "frame": [
-        248.0,
-        80.0,
-        35.0
-      ],
-      "description": "Open rectangular frame with an internal V-brace and four corner holes, based on the 248 mm variant with the 100 mm footprint dimension reduced to 80 mm. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
-      "dims": [
+      "description": "V-braced frame for a monitor stand. A wooden board sits on top of the frame; three footprint/width versions share the same 35 mm height, 7 mm walls and corner holes.",
+      "versions": [
         {
-          "label": "248 mm",
-          "a": [
-            0,
-            0,
-            -10
+          "id": "248x80",
+          "version": "248×80",
+          "name": "Monitor stand 248 × 80 × 35 mm",
+          "short": "248×80",
+          "file": "monitor-stand/versions/248x80/monitor-stand_248x80.stl",
+          "files": [
+            {
+              "type": "stl",
+              "label": "STL",
+              "file": "monitor-stand/versions/248x80/monitor-stand_248x80.stl",
+              "primary": true
+            },
+            {
+              "type": "3mf",
+              "label": "3MF project",
+              "file": "monitor-stand/versions/248x80/monitor-stand_248x80.3mf"
+            },
+            {
+              "type": "step",
+              "label": "STEP",
+              "file": "monitor-stand/versions/248x80/monitor-stand_248x80.step"
+            },
+            {
+              "type": "fcstd",
+              "label": "FCStd",
+              "file": "monitor-stand/versions/248x80/monitor-stand_248x80.FCStd"
+            }
           ],
-          "b": [
-            248,
-            0,
-            -10
+          "preview": "monitor-stand/versions/248x80/preview.jpg",
+          "size": [
+            248.0,
+            80.0,
+            35.0
           ],
-          "tick": 4.0,
-          "off": [
-            0,
-            0,
-            5.0
+          "frame": [
+            248.0,
+            80.0,
+            35.0
           ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
-              ],
-              [
+          "description": "Open V-braced monitor-stand frame, 248 mm wide × 80 mm deep × 35 mm high. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
+          "dims": [
+            {
+              "label": "248 mm",
+              "a": [
                 0,
                 0,
                 -10
-              ]
-            ],
-            [
-              [
+              ],
+              "b": [
                 248,
                 0,
-                0
-              ],
-              [
-                260,
-                0,
                 -10
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "80 mm",
-          "a": [
-            -10,
-            0,
-            0
-          ],
-          "b": [
-            -10,
-            80,
-            0
-          ],
-          "tick": 4.0,
-          "off": [
-            0,
-            0,
-            5.0
-          ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
               ],
-              [
+              "tick": 4.0,
+              "off": [
+                0,
+                0,
+                5.0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    -10
+                  ]
+                ],
+                [
+                  [
+                    248,
+                    0,
+                    0
+                  ],
+                  [
+                    248,
+                    0,
+                    -10
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "80 mm",
+              "a": [
                 -10,
                 0,
                 0
-              ]
-            ],
-            [
-              [
-                0,
+              ],
+              "b": [
+                -10,
                 80,
                 0
               ],
-              [
-                -10,
-                80,
-                0
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "35 mm",
-          "a": [
-            -10,
-            0,
-            0
-          ],
-          "b": [
-            -10,
-            0,
-            35
-          ],
-          "tick": 4.0,
-          "off": [
-            -6.0,
-            0,
-            0
-          ],
-          "ext": [
-            [
-              [
+              "tick": 4.0,
+              "off": [
                 0,
+                0,
+                5.0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    80,
+                    0
+                  ],
+                  [
+                    -10,
+                    80,
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "35 mm",
+              "a": [
+                -10,
                 0,
                 0
               ],
-              [
-                -10,
-                0,
-                0
-              ]
-            ],
-            [
-              [
-                0,
-                0,
-                35
-              ],
-              [
+              "b": [
                 -10,
                 0,
                 35
-              ]
-            ]
-          ]
-        }
-      ],
-      "info": [
-        [
-          "File",
-          "frame_248x80x35.stl"
-        ],
-        [
-          "Size",
-          "248 × 80 × 35 mm"
-        ],
-        [
-          "Volume",
-          "195.0 cm³"
-        ],
-        [
-          "Walls",
-          "7 mm"
-        ],
-        [
-          "Front holes",
-          "2 × Ø 14 mm, chamfered"
-        ],
-        [
-          "Rear holes",
-          "2 × Ø 4.2 mm, countersunk"
-        ],
-        [
-          "Symmetry",
-          "Left/right and top/bottom"
-        ]
-      ],
-      "tip": "Based on the 248 mm variant; the 100 mm direction is reduced to 80 mm (8 cm). Width is 248 mm, height is 35 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
-      "short": "248×80",
-      "default": true
-    },
-    {
-      "id": "v-braced-frame-260x100x35",
-      "name": "V-braced frame 260 × 100 × 35 mm",
-      "file": "v-braced-frame-260x100x35/frame_260x100x35.stl",
-      "preview": "v-braced-frame-260x100x35/preview.jpg",
-      "size": [
-        260.0,
-        100.0,
-        35.0
-      ],
-      "frame": [
-        260.0,
-        100.0,
-        35.0
-      ],
-      "description": "Open rectangular frame with an internal V-brace and four corner holes, widened symmetrically from 200 mm to 260 mm overall width. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
-      "dims": [
-        {
-          "label": "260 mm",
-          "a": [
-            0,
-            0,
-            -10
-          ],
-          "b": [
-            260,
-            0,
-            -10
-          ],
-          "tick": 4.0,
-          "off": [
-            0,
-            0,
-            5.0
-          ],
-          "ext": [
-            [
-              [
-                0,
+              ],
+              "tick": 4.0,
+              "off": [
+                -6.0,
                 0,
                 0
               ],
-              [
-                0,
-                0,
-                -10
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    0,
+                    35
+                  ],
+                  [
+                    -10,
+                    0,
+                    35
+                  ]
+                ]
               ]
+            }
+          ],
+          "info": [
+            [
+              "Size",
+              "248 × 80 × 35 mm"
             ],
             [
-              [
-                260,
+              "Volume",
+              "195.0 cm³"
+            ],
+            [
+              "Walls",
+              "7 mm"
+            ],
+            [
+              "Front holes",
+              "2 × Ø 14 mm, chamfered"
+            ],
+            [
+              "Rear holes",
+              "2 × Ø 4.2 mm, countersunk"
+            ],
+            [
+              "Symmetry",
+              "Left/right and top/bottom"
+            ]
+          ],
+          "settings": {
+            "profile": "0.20 mm Standard @ BBL X2D",
+            "layer": "0.18 mm",
+            "first_layer": "0.20 mm",
+            "nozzle": "0.40 mm",
+            "walls": "3",
+            "shells": "5 top / 3 bottom",
+            "infill": "15% gyroid",
+            "supports": "off",
+            "material": "PLA Basic",
+            "plate": "Textured PEI Plate"
+          },
+          "tip": "248 mm wide, 80 mm footprint depth (reduced from 100 mm), 35 mm high. Same 7 mm walls, corner radii, V-brace thickness and hole sizes; corner holes stay 16 mm from each end.",
+          "aliases": [
+            "v-braced-frame-248x80x35"
+          ],
+          "default": true
+        },
+        {
+          "id": "260x100",
+          "version": "260×100",
+          "name": "Monitor stand 260 × 100 × 35 mm",
+          "short": "260×100",
+          "file": "monitor-stand/versions/260x100/monitor-stand_260x100.stl",
+          "files": [
+            {
+              "type": "stl",
+              "label": "STL",
+              "file": "monitor-stand/versions/260x100/monitor-stand_260x100.stl",
+              "primary": true
+            },
+            {
+              "type": "step",
+              "label": "STEP",
+              "file": "monitor-stand/versions/260x100/monitor-stand_260x100.step"
+            },
+            {
+              "type": "fcstd",
+              "label": "FCStd",
+              "file": "monitor-stand/versions/260x100/monitor-stand_260x100.FCStd"
+            }
+          ],
+          "preview": "monitor-stand/versions/260x100/preview.jpg",
+          "size": [
+            260.0,
+            100.0,
+            35.0
+          ],
+          "frame": [
+            260.0,
+            100.0,
+            35.0
+          ],
+          "description": "Open V-braced monitor-stand frame, 260 mm wide × 100 mm deep × 35 mm high. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
+          "dims": [
+            {
+              "label": "260 mm",
+              "a": [
                 0,
-                0
+                0,
+                -10
               ],
-              [
+              "b": [
                 260,
                 0,
                 -10
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "100 mm",
-          "a": [
-            -10,
-            0,
-            0
-          ],
-          "b": [
-            -10,
-            100,
-            0
-          ],
-          "tick": 4.0,
-          "off": [
-            0,
-            0,
-            5.0
-          ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
               ],
-              [
+              "tick": 4.0,
+              "off": [
+                0,
+                0,
+                5.0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    -10
+                  ]
+                ],
+                [
+                  [
+                    260,
+                    0,
+                    0
+                  ],
+                  [
+                    260,
+                    0,
+                    -10
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "100 mm",
+              "a": [
                 -10,
                 0,
                 0
-              ]
-            ],
-            [
-              [
-                0,
+              ],
+              "b": [
+                -10,
                 100,
                 0
               ],
-              [
-                -10,
-                100,
-                0
+              "tick": 4.0,
+              "off": [
+                0,
+                0,
+                5.0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    100,
+                    0
+                  ],
+                  [
+                    -10,
+                    100,
+                    0
+                  ]
+                ]
               ]
+            },
+            {
+              "label": "35 mm",
+              "a": [
+                -10,
+                0,
+                0
+              ],
+              "b": [
+                -10,
+                0,
+                35
+              ],
+              "tick": 4.0,
+              "off": [
+                -6.0,
+                0,
+                0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    0,
+                    35
+                  ],
+                  [
+                    -10,
+                    0,
+                    35
+                  ]
+                ]
+              ]
+            }
+          ],
+          "info": [
+            [
+              "Size",
+              "260 × 100 × 35 mm"
+            ],
+            [
+              "Volume",
+              "215.9 cm³"
+            ],
+            [
+              "Walls",
+              "7 mm"
+            ],
+            [
+              "Front holes",
+              "2 × Ø 14 mm, chamfered"
+            ],
+            [
+              "Rear holes",
+              "2 × Ø 4.2 mm, countersunk"
+            ],
+            [
+              "Symmetry",
+              "Left/right and top/bottom"
+            ],
+            [
+              "Print files",
+              "STL + STEP + FCStd (no 3MF yet)"
             ]
+          ],
+          "settings": null,
+          "tip": "Widest version: 260 mm wide × 100 mm deep × 35 mm high. The V-brace and openings stretch proportionally in width; wall thickness, radii and holes stay unchanged.",
+          "aliases": [
+            "v-braced-frame-260x100x35"
           ]
         },
         {
-          "label": "35 mm",
-          "a": [
-            -10,
-            0,
-            0
+          "id": "248x100",
+          "version": "248×100",
+          "name": "Monitor stand 248 × 100 × 35 mm",
+          "short": "248×100",
+          "file": "monitor-stand/versions/248x100/monitor-stand_248x100.stl",
+          "files": [
+            {
+              "type": "stl",
+              "label": "STL",
+              "file": "monitor-stand/versions/248x100/monitor-stand_248x100.stl",
+              "primary": true
+            },
+            {
+              "type": "3mf",
+              "label": "3MF project",
+              "file": "monitor-stand/versions/248x100/monitor-stand_248x100.3mf"
+            },
+            {
+              "type": "step",
+              "label": "STEP",
+              "file": "monitor-stand/versions/248x100/monitor-stand_248x100.step"
+            },
+            {
+              "type": "fcstd",
+              "label": "FCStd",
+              "file": "monitor-stand/versions/248x100/monitor-stand_248x100.FCStd"
+            }
           ],
-          "b": [
-            -10,
-            0,
-            35
+          "preview": "monitor-stand/versions/248x100/preview.jpg",
+          "size": [
+            248.0,
+            100.0,
+            35.0
           ],
-          "tick": 4.0,
-          "off": [
-            -6.0,
-            0,
-            0
+          "frame": [
+            248.0,
+            100.0,
+            35.0
           ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
-              ],
-              [
-                -10,
-                0,
-                0
-              ]
-            ],
-            [
-              [
-                0,
-                0,
-                35
-              ],
-              [
-                -10,
-                0,
-                35
-              ]
-            ]
-          ]
-        }
-      ],
-      "info": [
-        [
-          "File",
-          "frame_260x100x35.stl"
-        ],
-        [
-          "Size",
-          "260 × 100 × 35 mm"
-        ],
-        [
-          "Volume",
-          "215.9 cm³"
-        ],
-        [
-          "Walls",
-          "7 mm"
-        ],
-        [
-          "Front holes",
-          "2 × Ø 14 mm, chamfered"
-        ],
-        [
-          "Rear holes",
-          "2 × Ø 4.2 mm, countersunk"
-        ],
-        [
-          "Symmetry",
-          "Left/right and top/bottom"
-        ]
-      ],
-      "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 260 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
-      "short": "260×100"
-    },
-    {
-      "id": "v-braced-frame-248x100x35",
-      "name": "V-braced frame 248 × 100 × 35 mm",
-      "file": "v-braced-frame-248x100x35/frame_248x100x35.stl",
-      "preview": "v-braced-frame-248x100x35/preview.jpg",
-      "size": [
-        248.0,
-        100.0,
-        35.0
-      ],
-      "frame": [
-        248.0,
-        100.0,
-        35.0
-      ],
-      "description": "Open rectangular frame with an internal V-brace and four corner holes, widened symmetrically from 200 mm to 248 mm overall width. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
-      "dims": [
-        {
-          "label": "248 mm",
-          "a": [
-            0,
-            0,
-            -10
-          ],
-          "b": [
-            248,
-            0,
-            -10
-          ],
-          "tick": 4.0,
-          "off": [
-            0,
-            0,
-            5.0
-          ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
-              ],
-              [
+          "description": "Open V-braced monitor-stand frame, 248 mm wide × 100 mm deep × 35 mm high. 7 mm walls, 1 mm edge chamfers; two Ø 14 mm chamfered front holes and two Ø 4.2 mm countersunk rear holes.",
+          "dims": [
+            {
+              "label": "248 mm",
+              "a": [
                 0,
                 0,
                 -10
-              ]
-            ],
-            [
-              [
+              ],
+              "b": [
                 248,
                 0,
-                0
-              ],
-              [
-                260,
-                0,
                 -10
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "100 mm",
-          "a": [
-            -10,
-            0,
-            0
-          ],
-          "b": [
-            -10,
-            100,
-            0
-          ],
-          "tick": 4.0,
-          "off": [
-            0,
-            0,
-            5.0
-          ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
               ],
-              [
+              "tick": 4.0,
+              "off": [
+                0,
+                0,
+                5.0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    -10
+                  ]
+                ],
+                [
+                  [
+                    248,
+                    0,
+                    0
+                  ],
+                  [
+                    248,
+                    0,
+                    -10
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "100 mm",
+              "a": [
                 -10,
                 0,
                 0
-              ]
-            ],
-            [
-              [
-                0,
+              ],
+              "b": [
+                -10,
                 100,
                 0
               ],
-              [
-                -10,
-                100,
-                0
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "35 mm",
-          "a": [
-            -10,
-            0,
-            0
-          ],
-          "b": [
-            -10,
-            0,
-            35
-          ],
-          "tick": 4.0,
-          "off": [
-            -6.0,
-            0,
-            0
-          ],
-          "ext": [
-            [
-              [
+              "tick": 4.0,
+              "off": [
                 0,
+                0,
+                5.0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    100,
+                    0
+                  ],
+                  [
+                    -10,
+                    100,
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "35 mm",
+              "a": [
+                -10,
                 0,
                 0
               ],
-              [
+              "b": [
                 -10,
                 0,
+                35
+              ],
+              "tick": 4.0,
+              "off": [
+                -6.0,
+                0,
                 0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -10,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    0,
+                    35
+                  ],
+                  [
+                    -10,
+                    0,
+                    35
+                  ]
+                ]
               ]
+            }
+          ],
+          "info": [
+            [
+              "Size",
+              "248 × 100 × 35 mm"
             ],
             [
-              [
-                0,
-                0,
-                35
-              ],
-              [
-                -10,
-                0,
-                35
-              ]
+              "Volume",
+              "208.8 cm³"
+            ],
+            [
+              "Walls",
+              "7 mm"
+            ],
+            [
+              "Front holes",
+              "2 × Ø 14 mm, chamfered"
+            ],
+            [
+              "Rear holes",
+              "2 × Ø 4.2 mm, countersunk"
+            ],
+            [
+              "Symmetry",
+              "Left/right and top/bottom"
             ]
+          ],
+          "settings": {
+            "profile": "0.20 mm Standard @ BBL X2D",
+            "layer": "0.17 mm",
+            "first_layer": "0.20 mm",
+            "nozzle": "0.40 mm",
+            "walls": "2",
+            "shells": "5 top / 3 bottom",
+            "infill": "15% gyroid",
+            "supports": "off",
+            "material": "PLA Basic",
+            "plate": "Textured PEI Plate"
+          },
+          "tip": "248 mm wide × 100 mm deep × 35 mm high. Same geometry rules as the other monitor stand versions; 3MF project included.",
+          "aliases": [
+            "v-braced-frame-248x100x35"
           ]
         }
-      ],
-      "info": [
-        [
-          "File",
-          "frame_248x100x35.stl"
-        ],
-        [
-          "Size",
-          "260 × 100 × 35 mm"
-        ],
-        [
-          "Volume",
-          "208.8 cm³"
-        ],
-        [
-          "Walls",
-          "7 mm"
-        ],
-        [
-          "Front holes",
-          "2 × Ø 14 mm, chamfered"
-        ],
-        [
-          "Rear holes",
-          "2 × Ø 4.2 mm, countersunk"
-        ],
-        [
-          "Symmetry",
-          "Left/right and top/bottom"
-        ]
-      ],
-      "tip": "Widened symmetrically from the 200 × 100 × 35 mm model. Width is 248 mm; wall thickness, corner radii and hole diameters are unchanged, and the corner holes stay 16 mm from each end.",
-      "short": "248×100"
+      ]
     },
     {
-      "id": "clip-cover-65x17x24",
-      "name": "Clip cover 65 × 17 × 24 mm (v4)",
-      "file": "clip-cover-65x17x24/cover_65x17x24_both_clips_v4.stl",
-      "preview": "clip-cover-65x17x24/preview.jpg",
-      "size": [
-        72.0,
-        17.6,
-        24.0
+      "id": "clip-cover",
+      "name": "Clip cover",
+      "short": "Clip cover",
+      "category": "Replacement",
+      "tags": [
+        "clip",
+        "cover",
+        "replacement",
+        "petg"
       ],
-      "frame": [
-        65.0,
-        17.0,
-        24.0
-      ],
-      "description": "Replacement clip cover v4 with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles 3.0 × 3.3 mm at the top (hook width cut 40%) on wide flared root pedestals, 5 ribs with the outer two moved 2 mm outward, 38 grip dots; the “ps.” mark is debossed 1.0 mm into the cavity floor at 2.0× size.",
-      "asFound": {
-        "cut": {
-          "xMin": 58.5,
-          "yMin": 6.0,
-          "yMax": 13.65,
-          "zMin": 3.6
-        },
-        "badge": [
-          "fixed",
-          "as found"
-        ],
-        "chip": [
-          "2 clips",
-          "1 clip"
-        ]
-      },
-      "dims": [
+      "description": "Replacement clip cover for the red plastic clip part — original had one retaining clip broken off on one end; this version has both clips and a reinforced floor root.",
+      "versions": [
         {
-          "label": "65 mm",
-          "a": [
-            0,
-            0,
-            -9
+          "id": "v4",
+          "version": "v4",
+          "name": "Clip cover 65 × 17 × 24 mm (v4)",
+          "short": "v4",
+          "default": true,
+          "file": "clip-cover/versions/v4/clip-cover_v4.stl",
+          "files": [
+            {
+              "type": "stl",
+              "label": "STL",
+              "file": "clip-cover/versions/v4/clip-cover_v4.stl",
+              "primary": true
+            },
+            {
+              "type": "3mf",
+              "label": "3MF project",
+              "file": "clip-cover/versions/v4/clip-cover_v4.3mf"
+            }
           ],
-          "b": [
-            65,
-            0,
-            -9
+          "preview": "clip-cover/versions/v4/preview.jpg",
+          "size": [
+            72.0,
+            17.6,
+            24.0
           ],
-          "tick": 3.0,
-          "off": [
-            0,
-            0,
-            4.6
+          "frame": [
+            65.0,
+            17.0,
+            24.0
           ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
-              ],
-              [
+          "description": "Replacement clip cover v4 with the retaining clip on both ends — the original had one broken off. Open trough, free-standing clip poles 3.0 × 3.3 mm at the top (hook width cut 40%) on wide flared root pedestals, 5 ribs with the outer two moved 2 mm outward, 38 grip dots; the “ps.” mark is debossed 1.0 mm into the cavity floor at 2.0× size.",
+          "asFound": {
+            "cut": {
+              "xMin": 58.5,
+              "yMin": 6.0,
+              "yMax": 13.65,
+              "zMin": 3.6
+            },
+            "badge": [
+              "fixed",
+              "as found"
+            ],
+            "chip": [
+              "2 clips",
+              "1 clip"
+            ]
+          },
+          "dims": [
+            {
+              "label": "65 mm",
+              "a": [
                 0,
                 0,
                 -9
-              ]
-            ],
-            [
-              [
-                65,
-                0,
-                0
               ],
-              [
+              "b": [
                 65,
                 0,
                 -9
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "17 mm",
-          "a": [
-            -9,
-            0,
-            0
-          ],
-          "b": [
-            -9,
-            17,
-            0
-          ],
-          "tick": 3.0,
-          "off": [
-            0,
-            0,
-            4.6
-          ],
-          "ext": [
-            [
-              [
-                0,
-                0,
-                0
               ],
-              [
+              "tick": 3.0,
+              "off": [
+                0,
+                0,
+                4.6
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    0,
+                    0,
+                    -9
+                  ]
+                ],
+                [
+                  [
+                    65,
+                    0,
+                    0
+                  ],
+                  [
+                    65,
+                    0,
+                    -9
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "17 mm",
+              "a": [
                 -9,
                 0,
                 0
-              ]
-            ],
-            [
-              [
-                0,
+              ],
+              "b": [
+                -9,
                 17,
                 0
               ],
-              [
-                -9,
-                17,
-                0
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "24 mm",
-          "a": [
-            -9,
-            0,
-            0
-          ],
-          "b": [
-            -9,
-            0,
-            24
-          ],
-          "tick": 3.0,
-          "off": [
-            -5.4,
-            0,
-            0
-          ],
-          "ext": [
-            [
-              [
+              "tick": 3.0,
+              "off": [
                 0,
+                0,
+                4.6
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -9,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    17,
+                    0
+                  ],
+                  [
+                    -9,
+                    17,
+                    0
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "24 mm",
+              "a": [
+                -9,
                 0,
                 0
               ],
-              [
-                -9,
-                0,
-                0
-              ]
-            ],
-            [
-              [
-                0,
-                0,
-                24
-              ],
-              [
+              "b": [
                 -9,
                 0,
                 24
-              ]
-            ]
-          ]
-        },
-        {
-          "label": "cavity 12 mm",
-          "a": [
-            41,
-            2,
-            12.6
-          ],
-          "b": [
-            41,
-            14,
-            12.6
-          ],
-          "tick": 2.6,
-          "off": [
-            0,
-            0,
-            2.4
-          ],
-          "ext": [
-            [
-              [
-                41,
-                2,
-                3.2
               ],
-              [
+              "tick": 3.0,
+              "off": [
+                -5.4,
+                0,
+                0
+              ],
+              "ext": [
+                [
+                  [
+                    0,
+                    0,
+                    0
+                  ],
+                  [
+                    -9,
+                    0,
+                    0
+                  ]
+                ],
+                [
+                  [
+                    0,
+                    0,
+                    24
+                  ],
+                  [
+                    -9,
+                    0,
+                    24
+                  ]
+                ]
+              ]
+            },
+            {
+              "label": "cavity 12 mm",
+              "a": [
                 41,
                 2,
                 12.6
+              ],
+              "b": [
+                41,
+                14,
+                12.6
+              ],
+              "tick": 2.6,
+              "off": [
+                0,
+                0,
+                2.4
+              ],
+              "ext": [
+                [
+                  [
+                    41,
+                    2,
+                    3.2
+                  ],
+                  [
+                    41,
+                    2,
+                    12.6
+                  ]
+                ],
+                [
+                  [
+                    41,
+                    14,
+                    3.2
+                  ],
+                  [
+                    41,
+                    14,
+                    12.6
+                  ]
+                ]
               ]
+            },
+            {
+              "label": "clip",
+              "a": [
+                65.4,
+                9,
+                17.6
+              ],
+              "b": [
+                76,
+                9,
+                28
+              ],
+              "tick": 2.0,
+              "off": [
+                2,
+                0,
+                2.5
+              ],
+              "at": 1
+            }
+          ],
+          "info": [
+            [
+              "Volume",
+              "8.6 cm³"
             ],
             [
-              [
-                41,
-                14,
-                3.2
-              ],
-              [
-                41,
-                14,
-                12.6
-              ]
+              "Clip width",
+              "3.3 mm (v4, 40% less)"
+            ],
+            [
+              "Mark",
+              "“ps.” on cavity floor, 2.0×, 1.0 mm deep"
+            ],
+            [
+              "Orientation",
+              "opening up"
+            ],
+            [
+              "Version",
+              "v4"
             ]
+          ],
+          "settings": {
+            "profile": "0.20 mm Standard @ BBL X2D",
+            "layer": "0.20 mm",
+            "first_layer": "0.20 mm",
+            "nozzle": "0.40 mm",
+            "walls": "3",
+            "shells": "5 top / 3 bottom",
+            "infill": "15% gyroid",
+            "supports": "tree (build plate only)",
+            "material": "PETG Matte",
+            "plate": "Textured PEI Plate"
+          },
+          "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. Print in PETG rather than PLA. The v4 roots are reinforced with flared pedestals; use 4 walls and slow outer walls for best strength. The included 3MF project keeps its saved Bambu X2D profile: 0.20 mm layers, 3 walls, 15% gyroid, tree supports on build plate, PETG Matte. The “ps.” floor mark is 2.0× and 1.0 mm deep.",
+          "focus": {
+            "label": "Show mark",
+            "eye": [
+              5.5,
+              34,
+              9.5
+            ],
+            "target": [
+              5.5,
+              3,
+              1.75
+            ],
+            "fov": 32
+          },
+          "aliases": [
+            "clip-cover-65x17x24"
           ]
-        },
-        {
-          "label": "clip",
-          "a": [
-            65.4,
-            9,
-            17.6
-          ],
-          "b": [
-            76,
-            9,
-            28
-          ],
-          "tick": 2.0,
-          "off": [
-            2,
-            0,
-            2.5
-          ],
-          "at": 1
         }
+      ]
+    },
+    {
+      "id": "bambu-x2d-toolbox",
+      "name": "Bambu X2D toolbox",
+      "short": "X2D toolbox",
+      "category": "Storage",
+      "tags": [
+        "bambu",
+        "x2d",
+        "toolbox",
+        "storage",
+        "3mf"
       ],
-      "info": [
-        [
-          "File",
-          "cover_65x17x24_both_clips_v4.stl"
-        ],
-        [
-          "Volume",
-          "8.6 cm³"
-        ],
-        [
-          "Layer",
-          "0.20 mm"
-        ],
-        [
-          "Walls",
-          "4"
-        ],
-        [
-          "Infill",
-          "25 %"
-        ],
-        [
-          "Orientation",
-          "opening up"
-        ],
-        [
-          "Supports",
-          "hook lips only"
-        ],
-        [
-          "Mark",
-          "“ps.” on cavity floor, 2.0×, 1.0 mm deep"
-        ],
-        [
-          "Clip width",
-          "3.3 mm (v4, 40% less)"
-        ],
-        [
-          "Version",
-          "v4 (3.3 mm hook width, flared root pedestals, 2.0× mark)"
-        ]
+      "credit": "Design metadata in 3MF: maxim3D · “X2D Toolbox - 100% Printable”",
+      "description": "Snap-together toolbox for the Bambu Lab X2D accessory kit, with a ribbed lid, latches and room for the original tool insert.",
+      "versions": [
+        {
+          "id": "v2",
+          "version": "v2.0",
+          "name": "Bambu X2D toolbox (v2.0)",
+          "short": "v2.0",
+          "default": true,
+          "file": "bambu-x2d-toolbox/versions/v2/bambu-x2d-toolbox_v2.stl",
+          "files": [
+            {
+              "type": "stl",
+              "label": "STL · print layout",
+              "file": "bambu-x2d-toolbox/versions/v2/bambu-x2d-toolbox_v2.stl",
+              "primary": true
+            },
+            {
+              "type": "3mf",
+              "label": "3MF project",
+              "file": "bambu-x2d-toolbox/versions/v2/bambu-x2d-toolbox_v2.3mf"
+            }
+          ],
+          "preview": "bambu-x2d-toolbox/versions/v2/preview.jpg",
+          "size": [
+            378.5,
+            124.6,
+            33.0
+          ],
+          "frame": [
+            378.5,
+            124.6,
+            33.0
+          ],
+          "description": "Toolbox for the accessory box that comes with the Bambu Lab X2D: 100% 3D printed, snaps together without screws, keeps the original tool insert, and has a ribbed lid with latches.",
+          "info": [
+            [
+              "Pieces",
+              "Main body, lid + X2D logo, 2 snap latches"
+            ],
+            [
+              "STL preview",
+              "Print layout: the four pieces arranged side by side"
+            ],
+            [
+              "3MF plates",
+              "2 build plates in the Bambu Studio project"
+            ],
+            [
+              "Design",
+              "maxim3D (from 3MF metadata)"
+            ],
+            [
+              "Source title",
+              "X2D Toolbox - 100% Printable"
+            ]
+          ],
+          "settings": {
+            "profile": "0.20 mm Standard @ BBL X2D",
+            "layer": "0.20 mm",
+            "first_layer": "0.20 mm",
+            "nozzle": "0.40 mm",
+            "walls": "3",
+            "shells": "5 top / 3 bottom",
+            "infill": "15% grid",
+            "supports": "off",
+            "material": "PLA Basic + PLA Wood",
+            "plate": "Textured PEI Plate"
+          },
+          "tip": "From the embedded 3MF notes: install the lid from the bottom; use PLA Basic for the hinges and latches. Avoid Matte, Lite or Silk PLA for the hinges — it increases the chance of failure during assembly. The STL preview is a flat print layout generated from the 3MF, not the assembled box; download the 3MF for the ready-to-slice Bambu Studio plates.",
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "id": "christmas-porsche",
+      "name": "Christmas Porsche",
+      "short": "Christmas Porsche",
+      "category": "Decoration",
+      "tags": [
+        "christmas",
+        "porsche",
+        "car",
+        "decoration"
       ],
-      "tip": "Lay it on its floor (the 65 × 17 face), cavity opening up. Tree supports under the two hook lips are enough. Print in PETG rather than PLA. The v4 hook width is cut 40% to 3.3 mm at 3 mm X width, and wide flared root pedestals (outer+back faces flush, 0.7 mm back gap kept) reinforce the floor joint. Use 4 walls, 25% gyroid, slow outer walls and seams away from the clips. The “ps.” floor mark is 2.0× and 1.0 mm deep.",
-      "focus": {
-        "label": "Show mark",
-        "eye": [
-          5.5,
-          34,
-          9.5
-        ],
-        "target": [
-          5.5,
-          3,
-          1.75
-        ],
-        "fov": 32
-      },
-      "short": "Clip cover"
+      "description": "Porsche 911-style Christmas decoration with a separate tree STL; the 3MF project contains the prepared car print.",
+      "versions": [
+        {
+          "id": "v1",
+          "version": "v1",
+          "name": "Christmas Porsche (v1)",
+          "short": "v1",
+          "default": true,
+          "file": "christmas-porsche/versions/v1/christmas-porsche_porsche.stl",
+          "files": [
+            {
+              "type": "stl",
+              "label": "Porsche STL",
+              "file": "christmas-porsche/versions/v1/christmas-porsche_porsche.stl",
+              "primary": true
+            },
+            {
+              "type": "3mf",
+              "label": "Porsche 3MF project",
+              "file": "christmas-porsche/versions/v1/christmas-porsche_porsche.3mf"
+            },
+            {
+              "type": "stl",
+              "label": "Tree STL",
+              "file": "christmas-porsche/versions/v1/christmas-porsche_tree.stl"
+            }
+          ],
+          "preview": "christmas-porsche/versions/v1/preview.jpg",
+          "size": [
+            26.9,
+            60.6,
+            26.3
+          ],
+          "frame": [
+            26.9,
+            60.6,
+            26.3
+          ],
+          "description": "Christmas Porsche decoration: a 911-style car model plus a separate tree STL. The 3MF project contains the prepared Porsche print.",
+          "info": [
+            [
+              "Porsche",
+              "26.9 × 60.6 × 26.3 mm"
+            ],
+            [
+              "Tree (separate STL)",
+              "39.2 × 13.8 × 14.1 mm"
+            ],
+            [
+              "3MF content",
+              "Porsche model, ready to slice"
+            ]
+          ],
+          "settings": {
+            "profile": "0.20 mm Standard @ BBL X2D",
+            "layer": "0.15 mm",
+            "first_layer": "0.15 mm",
+            "nozzle": "0.40 mm",
+            "walls": "2",
+            "shells": "5 top / 3 bottom",
+            "infill": "15% grid",
+            "supports": "tree",
+            "material": "PLA Basic",
+            "plate": "Textured PEI Plate"
+          },
+          "tip": "Print the Porsche from the included 3MF project; the second STL is the separate tree piece. Both STL files are in the same version folder next to the 3MF.",
+          "aliases": []
+        }
+      ]
     }
   ]
 }

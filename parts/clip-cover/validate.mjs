@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const file = process.argv[2] || path.join(import.meta.dirname, 'cover_65x17x24_both_clips_v4.stl');
+const file = process.argv[2] || path.join(import.meta.dirname, 'versions', 'v4', 'clip-cover_v4.stl');
 const buf = fs.readFileSync(file);
 const n = buf.readUInt32LE(80);
 const tris = [];

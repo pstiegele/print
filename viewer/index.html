@@ -3,30 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Print · 3D part viewer</title>
+<title>Print · Model library</title>
+<meta name="description" content="3D-printable parts, versions and print projects — interactive 3D viewer, STL/3MF downloads, settings and version comparison.">
+<meta property="og:title" content="Print · Model library">
+<meta property="og:description" content="3D-printable models, versions, print settings and STL/3MF/STEP downloads.">
+<meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a5120d'/%3E%3Cpath d='M9 20v-6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#0e1014; --panel:rgba(19,22,28,.84); --line:rgba(255,255,255,.10);
-    --fg:#eef1f6; --mut:#99a1ae; --good:#4ad295; --bad:#ff7a6a;
+    --bg:#0e1014; --panel:rgba(19,22,28,.86); --line:rgba(255,255,255,.10);
+    --fg:#eef1f6; --mut:#99a1ae; --good:#4ad295; --bad:#ff7a6a; --accent:#9cd7ff;
     --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     --sans:system-ui,-apple-system,"Segoe UI",Inter,Roboto,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0}
+  html{background:#0a0c10}
   body{
     background:radial-gradient(120% 95% at 50% -10%, #1d222c 0%, #12151b 46%, #0a0c10 100%);
+    background-attachment:fixed;
     color:var(--fg);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;
   }
+  body.library{overflow:auto}
+  button,select,input{font-family:var(--sans)}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+  body.library #c{display:none}
+  [hidden]{display:none !important}
 
+  /* ------------------------------------------------------------ library */
+  #library{position:relative;min-height:100vh;padding:30px clamp(16px,4.5vw,52px) 38px;z-index:1}
+  .lib-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;max-width:1320px;margin:0 auto 24px}
+  .eyebrow{margin:0 0 8px;font:700 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8d95a2}
+  .lib-head h1{margin:0;font-size:clamp(26px,4vw,40px);font-weight:680;letter-spacing:-.02em}
+  .lib-sub{margin:8px 0 0;color:var(--mut);font-size:13px;line-height:1.5;max-width:58ch}
+  .lib-tools{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .search{position:relative}
+  .search input{width:260px;max-width:72vw;font-size:12.5px;color:var(--fg);background:rgba(255,255,255,.055);
+    border:1px solid var(--line);border-radius:999px;padding:10px 15px}
+  .search input::placeholder{color:#747d8b}
+  .cats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .cats button,.pill{font:600 11px/1 var(--sans);color:#ccd4e0;background:rgba(255,255,255,.05);
+    border:1px solid var(--line);border-radius:999px;padding:7px 11px;cursor:pointer;white-space:nowrap}
+  .cats button:hover,.pill:hover{background:rgba(255,255,255,.09);color:#fff}
+  .cats button.on{background:#e9edf5;border-color:#e9edf5;color:#141820}
+  .lib-grid{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:18px}
+  .card{display:flex;flex-direction:column;background:rgba(255,255,255,.035);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.22);transition:border-color .16s,transform .16s,background .16s}
+  .card:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
+  .card-media{display:block;position:relative;aspect-ratio:3/2;background:#0d0f14;border:0;border-radius:0;padding:0;width:100%;cursor:pointer;overflow:hidden}
+  .card-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+  .card:hover .card-media img{transform:scale(1.025)}
+  .card-media .cat{position:absolute;z-index:2;left:12px;top:12px;display:inline-block;white-space:nowrap;font:650 10px/1 var(--mono);text-transform:uppercase;
+    letter-spacing:.1em;color:#dfe6f0;background:#11151c;border:1px solid var(--line);padding:6px 9px;border-radius:999px}
+  .card-body{padding:14px 15px 15px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card h2{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--mut);font-size:12.3px;line-height:1.5}
+  .card .credit{color:#77808e;font-size:10.5px;line-height:1.4}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font:600 10.5px/1 var(--mono);color:#cfd6e1;background:rgba(255,255,255,.045);border:1px solid var(--line);
+    padding:5px 7px;border-radius:6px;white-space:nowrap}
+  .tag.size{color:#e3edf8;border-color:rgba(156,215,255,.24);background:rgba(156,215,255,.07)}
+  .versions{margin-top:2px}
+  .versions .label{font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7f8897;margin-bottom:7px}
+  .vchips{display:flex;flex-wrap:wrap;gap:6px}
+  .vchip{font:650 11px/1 var(--sans);color:#e4e9f2;background:rgba(255,255,255,.055);border:1px solid var(--line);
+    border-radius:999px;padding:7px 10px;cursor:pointer}
+  .vchip:hover{background:#e9edf5;color:#141820;border-color:#e9edf5}
+  .vchip small{font-weight:600;color:#8e98a7;margin-left:4px;font-size:9.5px}
+  .vchip:hover small{color:#4e5765}
+  .card-foot{margin-top:auto;padding-top:5px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .open{border:0;background:#e9edf5;color:#141820;font:650 11.5px/1 var(--sans);border-radius:999px;padding:9px 12px;cursor:pointer}
+  .open:hover{background:#fff}
+  .filetypes{display:flex;gap:4px;flex-wrap:wrap}
+  .ft{font:600 9.5px/1 var(--mono);color:#9ca6b4;border:1px solid var(--line);border-radius:5px;padding:4px 5px}
+  .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:60px 20px;font-size:13px}
+  .lib-foot{max-width:1320px;margin:26px auto 0;color:#748090;font-size:11.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .lib-foot a{color:#aab7c9}
+
+  /* ------------------------------------------------------------ viewer */
   header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;
-    align-items:flex-start;gap:16px;padding:18px 22px;pointer-events:none;z-index:3}
+    align-items:flex-start;gap:16px;padding:18px 22px;pointer-events:none;z-index:4}
   header > *{pointer-events:auto}
-  .title{max-width:min(540px,50vw)}
+  .title{max-width:min(560px,52vw)}
+  .crumb{display:inline-flex;align-items:center;gap:6px;margin:0 0 9px;padding:0;border:0;background:none;
+    color:#9fb0c5;font:650 11.5px/1 var(--sans);cursor:pointer}
+  .crumb:hover{color:#fff}
   h1{margin:0;font-size:17px;font-weight:650;letter-spacing:.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-  .sub{margin:7px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5;max-width:52ch}
-  .sub b{color:#e3e8f0;font-weight:600}
+  .sub{margin:7px 0 0;color:var(--mut);font-size:12.5px;line-height:1.5;max-width:54ch}
   .badge{font:650 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;padding:5px 8px;border-radius:999px}
   .badge.good{color:#0a1a12;background:var(--good)}
   .badge.bad{color:#1c0c09;background:var(--bad)}
@@ -34,20 +98,7 @@
   .chip.good{color:var(--good);border-color:rgba(74,210,149,.34)}
   .chip.bad{color:var(--bad);border-color:rgba(255,122,106,.34)}
 
-  .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:60vw;align-items:center}
-  select{
-    font:600 12px/1 var(--sans);color:#e6eaf2;background:rgba(255,255,255,.045);
-    border:1px solid var(--line);padding:9px 12px;border-radius:999px;cursor:pointer;
-    appearance:none;-webkit-appearance:none;
-    background-image:linear-gradient(45deg,transparent 50%,#8f98a6 50%),linear-gradient(135deg,#8f98a6 50%,transparent 50%);
-    background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;
-    background-size:5px 5px;background-repeat:no-repeat;padding-right:30px;
-  }
-  select:hover{background-color:rgba(255,255,255,.09)}
-  select option{background:#161a21;color:#e6eaf2}
-  .models{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .models button{padding:7px 11px;font-size:11.5px;border-radius:999px;background:rgba(255,255,255,.055)}
-  .models button.on{background:#e9edf5;border-color:#e9edf5;color:#141820}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:56vw;align-items:center}
   button{font:600 12px/1 var(--sans);color:#ccd4e0;background:rgba(255,255,255,.045);
     border:1px solid var(--line);padding:9px 13px;border-radius:999px;cursor:pointer;
     transition:background .16s,color .16s,border-color .16s,transform .1s;white-space:nowrap}
@@ -61,138 +112,206 @@
   .seg button+button{border-left:1px solid var(--line)}
   .seg button.on{background:#e9edf5;color:#141820}
 
-  .panel{position:fixed;right:22px;bottom:22px;width:296px;background:var(--panel);
-    border:1px solid var(--line);border-radius:14px;padding:14px 15px 15px;
+  .versionbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .versionbar .vlabel{font:700 9.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7f8897;margin-right:3px}
+  .versionbar button{padding:7px 11px;font-size:11.5px;border-radius:999px;background:rgba(255,255,255,.055)}
+  .versionbar button .vnote{font-weight:600;font-size:9.5px;color:#8792a2;margin-left:4px}
+  .versionbar button.on{background:#e9edf5;border-color:#e9edf5;color:#141820}
+  .versionbar button.on .vnote{color:#5a6472}
+  .versionbar button.on .vnote{color:#5a6472}
+
+  .panel{position:fixed;right:22px;bottom:18px;width:310px;max-height:calc(100vh - 100px);overflow:auto;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px 15px;
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     box-shadow:0 22px 60px rgba(0,0,0,.5);z-index:3}
   .panel h2{margin:0 0 10px;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
     color:var(--mut);font-weight:700}
-  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:12.5px}
+  .panel h3{margin:0 0 8px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8d95a2;font-weight:700}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:12.3px}
   .kv dt{color:var(--mut)}
-  .kv dd{margin:0;text-align:right;font-family:var(--mono);font-size:11.5px;color:#e6eaf2;overflow-wrap:anywhere}
-  .hr{height:1px;background:var(--line);margin:11px 0}
-  .tip{font-size:11.8px;color:var(--mut);line-height:1.55;margin:0}
-  .tip b{color:#e0e6ef;font-weight:600}
-  .dl{width:100%;margin-top:12px;background:#e9edf5;border-color:#e9edf5;color:#12151b}
-  .dl:hover{background:#fff;color:#000}
+  .kv dd{margin:0;text-align:right;font-family:var(--mono);font-size:11.3px;color:#e6eaf2;overflow-wrap:anywhere}
+  .hr{height:1px;background:var(--line);margin:12px 0}
+  .tip{font-size:11.7px;color:var(--mut);line-height:1.55;margin:0}
+  .rowhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+  .rowhead h3{margin:0}
+  .mini{padding:6px 9px;font-size:10.5px}
+  .diffs{display:flex;flex-direction:column;gap:8px}
+  .diffcard{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:rgba(255,255,255,.025)}
+  .diffcard b{display:block;font:650 11px/1.2 var(--sans);color:#dce4ef;margin-bottom:5px}
+  .diffcard ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  .diffcard li{color:#aeb8c6;font-size:11px;line-height:1.4}
+  .diffcard li span{color:#e7edf5;font-family:var(--mono);font-size:10.5px}
+  .files{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
+  .filelink{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;flex:1 1 calc(50% - 3px);
+    color:#e6eaf2;border:1px solid var(--line);border-radius:9px;padding:7px 9px;background:rgba(255,255,255,.03)}
+  .filelink:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+  .filelink.primary{background:#e9edf5;color:#141820;border-color:#e9edf5;flex-basis:100%}
+  .filelink.primary:hover{background:#fff}
+  .filelink .flabel{font-size:11.5px;font-weight:650}
+  .filelink .ftype{font:700 9px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+  .credit-line{margin:0 0 10px;color:#8d96a4;font-size:11px;line-height:1.45}
+  .repolink{margin:11px 0 0;font-size:11px}
+  .repolink a{color:#9fb0c5;text-decoration:none}
+  .repolink a:hover{color:#fff;text-decoration:underline}
 
   .hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);
     font-size:11.5px;color:#8d95a2;background:rgba(14,17,22,.66);border:1px solid var(--line);
     padding:7px 12px;border-radius:999px;white-space:nowrap;transition:opacity .5s;z-index:2}
   .hint.gone{opacity:0}
   .hint .m{display:none}
-
   #dims{position:fixed;inset:0;pointer-events:none;z-index:2}
   .dim{position:absolute;left:0;top:0;font:600 10.5px/1 var(--mono);color:#dff2ff;
     background:rgba(10,20,30,.76);border:1px solid rgba(143,208,255,.45);
     padding:4px 7px;border-radius:6px;white-space:nowrap}
-
   #fallback{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;
-    justify-content:center;gap:14px;padding:28px;text-align:center;z-index:1}
-  #fallback[hidden]{display:none}
+    justify-content:center;gap:14px;padding:28px;text-align:center;z-index:1;pointer-events:none}
   #fallback img{max-width:min(760px,88vw);width:100%;border-radius:14px;
-    border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+    border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);pointer-events:auto}
   #fallback p{margin:0;color:var(--mut);font-size:12.5px;max-width:70ch}
 
+  /* ------------------------------------------------------------ compare modal */
+  .modal{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:22px;
+    background:rgba(5,7,10,.66);backdrop-filter:blur(8px)}
+  .modal-card{width:min(940px,100%);max-height:88vh;display:flex;flex-direction:column;
+    background:#12161d;border:1px solid rgba(255,255,255,.14);border-radius:16px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;border-bottom:1px solid var(--line)}
+  .modal-head h2{margin:0;font-size:15px;font-weight:650}
+  .modal-head p{margin:4px 0 0;color:var(--mut);font-size:11.5px}
+  .close{width:32px;height:32px;padding:0;border-radius:50%;font-size:17px;line-height:1}
+  .modal-body{overflow:auto;padding:4px 17px 18px}
+  .ctable{width:100%;border-collapse:collapse;font-size:11.8px;min-width:560px}
+  .ctable th,.ctable td{padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top}
+  .ctable th{position:sticky;top:0;background:#12161d;z-index:1;color:#cfd8e5;font-weight:650}
+  .ctable th button{padding:5px 9px;font-size:11px}
+  .ctable td:first-child,.ctable th:first-child{color:#8f99a8;font-weight:600;width:150px}
+  .ctable td{font-family:var(--mono);font-size:10.8px;color:#dfe6f0}
+  .ctable tr.group td{background:rgba(255,255,255,.03);color:#8e98a7;font-family:var(--sans);
+    text-transform:uppercase;letter-spacing:.12em;font-size:9.5px;font-weight:700;padding-top:12px}
+  .ctable td.diff{background:rgba(156,215,255,.07);color:#eaf6ff}
+  .ctable td.cur,.ctable th.cur{background:rgba(156,215,255,.09)}
+  .ctable .curmark{font:650 9px/1 var(--mono);color:#9cd7ff;margin-left:5px}
+
+  #toast{position:fixed;left:50%;bottom:72px;transform:translate(-50%,10px);opacity:0;pointer-events:none;
+    background:#e9edf5;color:#141820;font:650 11.5px/1 var(--sans);padding:9px 13px;border-radius:999px;
+    z-index:20;transition:opacity .2s,transform .2s}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:900px){
+    .lib-head{align-items:flex-start}
+    .lib-tools{align-items:flex-start}
+    .cats{justify-content:flex-start}
+  }
   @media (max-width:820px){
-    header{padding:12px 13px;flex-direction:column;gap:9px}
+    header{padding:12px 13px;flex-direction:column;gap:9px;max-height:46vh;overflow:auto;pointer-events:none}
+    header > *{pointer-events:auto}
     .title{max-width:none}
     h1{font-size:15px;gap:7px}
     .sub{display:none}
     .tools{justify-content:flex-start;max-width:none;flex-wrap:wrap;gap:7px}
     button{padding:8px 11px;font-size:11.5px}
     .seg button{padding:8px 11px}
-    select{padding:8px 26px 8px 11px;font-size:11.5px}
-    .panel{right:12px;left:12px;bottom:12px;width:auto;padding:11px 13px}
+    .versionbar{margin-top:7px}
+    .panel{right:12px;left:12px;bottom:12px;width:auto;max-height:42vh;padding:11px 13px}
     .panel .wide{display:none}
     .panel h2{margin-bottom:7px}
-    .dl{margin-top:9px}
     .hint{display:block;bottom:172px;font-size:11px}
     .hint .d{display:none}
     .hint .m{display:inline}
+    #library{padding:20px 14px 30px}
+    .lib-grid{grid-template-columns:1fr}
+    .modal{padding:10px}
   }
 </style>
 </head>
-<body>
+<body class="library">
 <canvas id="c"></canvas>
 <div id="dims"></div>
 
-<header>
-  <div class="title">
-    <h1><span id="partTitle">Loading…</span>
-      <span class="badge good" id="stateBadge">fixed</span>
-      <span class="chip good" id="clipCount"></span></h1>
-    <p class="sub" id="partDesc"></p>
-    <nav class="models" id="modelTabs" aria-label="Models"></nav>
-  </div>
-  <div class="tools">
-    <select id="partSel" aria-label="Select part"></select>
-    <div class="seg">
-      <button id="bFixed" class="on">Fixed</button>
-      <button id="bBroken">As found</button>
+<section id="library" aria-label="Model library">
+  <div class="lib-head">
+    <div>
+      <p class="eyebrow">pstiegele · print</p>
+      <h1>Model library</h1>
+      <p class="lib-sub" id="libSub">3D-printable parts, versions and print projects.</p>
     </div>
-    <button id="bSpin" class="on">Turntable</button>
-    <button id="bMark">Show mark</button>
-    <button id="bDims">Dimensions</button>
-    <button id="bWire">Mesh</button>
-    <button id="bReset" class="ghost">Reset view</button>
+    <div class="lib-tools">
+      <div class="search"><input id="libSearch" type="search" placeholder="Search models, tags, versions…" aria-label="Search models"></div>
+      <div class="cats" id="libCats" aria-label="Filter by category"></div>
+    </div>
   </div>
-</header>
+  <main id="libGrid" class="lib-grid"></main>
+  <footer class="lib-foot">
+    <span>STL · 3MF · STEP · FreeCAD files are stored next to each other per version.</span>
+    <a href="https://github.com/pstiegele/print" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+</section>
 
-<aside class="panel">
-  <h2>Print</h2>
-  <dl class="kv" id="panelKv"></dl>
-  <div class="hr wide"></div>
-  <p class="tip wide" id="panelTip"></p>
-  <button class="dl" id="bDownload" disabled>Download STL</button>
-</aside>
+<section id="viewer" hidden aria-label="3D viewer">
+  <header>
+    <div class="title">
+      <button class="crumb" id="bLibrary" type="button">← Library</button>
+      <h1><span id="partTitle">Loading…</span>
+        <span class="badge good" id="stateBadge">fixed</span>
+        <span class="chip good" id="clipCount"></span></h1>
+      <p class="sub" id="partDesc"></p>
+      <nav class="versionbar" id="versionBar" aria-label="Versions"></nav>
+    </div>
+    <div class="tools">
+      <div class="seg">
+        <button id="bFixed" class="on" type="button">Fixed</button>
+        <button id="bBroken" type="button">As found</button>
+      </div>
+      <button id="bSpin" type="button">Turntable</button>
+      <button id="bMark" type="button">Show mark</button>
+      <button id="bDims" type="button">Dimensions</button>
+      <button id="bWire" type="button">Mesh</button>
+      <button id="bCopy" type="button">Copy link</button>
+      <button id="bReset" class="ghost" type="button">Reset view</button>
+    </div>
+  </header>
 
-<div class="hint" id="hint"><span class="d">drag to orbit · scroll to zoom · right-drag to pan</span><span class="m">swipe to rotate · pinch to zoom</span></div>
+  <aside class="panel" aria-label="Version and print details">
+    <h2>Version &amp; print</h2>
+    <p class="credit-line" id="panelCredit" hidden></p>
+    <dl class="kv" id="panelKv"></dl>
+    <div id="settingsBlock" hidden>
+      <div class="hr"></div>
+      <h3>3MF print settings</h3>
+      <dl class="kv" id="panelSettings"></dl>
+    </div>
+    <div class="hr"></div>
+    <h3>Download</h3>
+    <div class="files" id="panelFiles"></div>
+        <div id="diffBlock" hidden>
+      <div class="hr"></div>
+      <div class="rowhead"><h3>Differences</h3><button class="mini" id="bCompare" type="button">Compare all</button></div>
+      <div class="diffs" id="panelDiffs"></div>
+    </div>
 
-<div id="fallback" hidden>
-  <img id="fallbackImg" alt="Preview of the selected part">
-  <p id="fallbackMsg">3D view needs WebGL — here is a static preview. The STL can still be downloaded.</p>
+    <div class="hr wide"></div>
+    <p class="tip wide" id="panelTip"></p>
+    <p class="repolink"><a id="panelRepo" href="https://github.com/pstiegele/print" target="_blank" rel="noopener">README &amp; CAD files on GitHub ↗</a></p>
+  </aside>
+
+  <div class="hint" id="hint"><span class="d">drag to orbit · scroll to zoom · right-drag to pan</span><span class="m">swipe to rotate · pinch to zoom</span></div>
+
+  <div id="fallback" hidden>
+    <img id="fallbackImg" alt="Preview of the selected model version">
+    <p id="fallbackMsg">3D view needs WebGL — here is a static preview. Files are still downloadable in the panel.</p>
+  </div>
+</section>
+
+<div id="compareModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div><h2 id="compareTitle">Compare versions</h2><p id="compareSub">Differences are highlighted.</p></div>
+      <button id="bCloseCompare" class="close" type="button" aria-label="Close comparison">×</button>
+    </div>
+    <div class="modal-body" id="compareBody"></div>
+  </div>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 
-<script>
-(async () => {
-  const BASE = /\/viewer(\/|$)/.test(location.pathname) ? '../' : './';
-  const nav = document.getElementById('modelTabs');
-  let parts = [];
-  try {
-    const res = await fetch(BASE + 'parts/index.json?ts=' + Date.now());
-    parts = (await res.json()).parts || [];
-  } catch (e) { return; }
-  const select = document.getElementById('partSel');
-  const mark = (id) => nav.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
-  for (const p of parts) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.dataset.id = p.id;
-    b.textContent = p.short || p.name || p.id;
-    b.title = p.name || p.id;
-    b.onclick = () => {
-      const pick = () => {
-        if (![...select.options].some((o) => o.value === p.id)) return false;
-        select.value = p.id;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-        mark(p.id);
-        return true;
-      };
-      if (!pick()) {
-        let n = 0;
-        const t = setInterval(() => { if (pick() || ++n > 40) clearInterval(t); }, 100);
-      }
-    };
-    nav.appendChild(b);
-  }
-  select.addEventListener('change', () => mark(select.value));
-  const initial = decodeURIComponent(location.hash.slice(1));
-  if (initial) mark(initial);
-  const sync = () => { if (select.options.length) mark(select.value); else setTimeout(sync, 100); };
-  sync();
-})();
-</script>
-<script defer src="app.js?v=3"></script>
+<script defer src="app.js?v=9"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@ on:
     paths:
       - 'viewer/**'
       - 'parts/**'
+      - 'tools/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -26,6 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verify catalogue
+        run: python3 tools/catalog.py check
 
       - name: Assemble site
         run: |
